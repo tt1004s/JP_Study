@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#120c09">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="일본어 회화방">
+<title>상민님의 일본어 회화방</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+/*
+  Chosen look: Late-night Japanese izakaya counter (밤의 이자카야 카운터).
+  Full-bleed generated illustration (izakaya_hero.png) fading into deep cedar wood (#130E0B).
+  Wooden menu plaques (mokufuda) for navigation, focus flashcard deck for study,
+  and an izakaya master dialogue box for connector quizzes.
+*/
+:root {
+  --bg: #130E0B;
+  --wood-dark: #1C1511;
+  --wood-card: #241B16;
+  --wood-elevated: #2F231C;
+  --wood-border: #433329;
+  --ink: #F8F1E7;
+  --ink-muted: #B9AA9D;
+  --amber: #F5A642;
+  --amber-soft: rgba(245, 166, 66, 0.16);
+  --vermilion: #E05A36;
+  --vermilion-soft: rgba(224, 90, 54, 0.18);
+  --gold: #ECC882;
+  --matcha: #6EC08B;
+  --matcha-soft: rgba(110, 192, 139, 0.16);
+  --font-display: "Hahmlet", serif;
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Full-bleed Izakaya Scene */
+.scene-hero {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: #130E0B;
+}
+
+.scene-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(19, 14, 11, 0.18) 0%,
+    rgba(19, 14, 11, 0.45) 55%,
+    #130E0B 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px 18px 14px;
+}
+
+.scene-inner {
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scene-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #130E0B;
+  background: var(--amber);
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.scene-title {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 700;
+  margin: 0;
+  color: #FFF9F0;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.scene-sub {
+  font-size: 0.85rem;
+  color: #E3D6C8;
+  margin: 3px 0 0;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+}
+
+.stamp-counter {
+  flex-shrink: 0;
+  background: rgba(28, 21, 17, 0.86);
+  border: 1px solid var(--wood-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+.stamp-num {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.stamp-lbl {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.app {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 6px 16px calc(38px + env(safe-area-inset-bottom));
+}
+
+/* Wooden Menu Plaques (목찰 탭) */
+.plaque-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.plaque-btn {
+  position: relative;
+  min-height: 54px;
+  padding: 8px 2px;
+  background: linear-gradient(180deg, #2D221B 0%, #211813 100%);
+  border: 1.5px solid var(--wood-border);
+  border-radius: 10px;
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: all 0.16s ease;
+}
+
+.plaque-btn::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #130E0B;
+  border: 1px solid #594437;
+  margin-bottom: 2px;
+}
+
+.plaque-btn.active {
+  background: linear-gradient(180deg, #3C2B20 0%, #2A1D15 100%);
+  border-color: var(--amber);
+  color: var(--gold);
+  box-shadow: 0 4px 16px rgba(245, 166, 66, 0.22);
+}
+
+.plaque-btn.active::before {
+  background: var(--amber);
+  border-color: var(--gold);
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* Section Headers */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0;
+}
+
+/* 1. Sentence Connector Bridge */
+.bridge-board {
+  background: var(--wood-card);
+  border: 1px solid var(--wood-border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.bridge-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--wood-border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.b-front {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #EAE0D5;
+}
+
+.b-link {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #130E0B;
+  background: var(--amber);
+  padding: 2px 9px;
+  border-radius: 8px;
+}
+
+.b-back {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #FFF9F0;
+}
+
+.bridge-read {
+  font-size: 0.86rem;
+  color: var(--amber);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.bridge-ko {
+  font-size: 0.94rem;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.pick-row-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 10px 0 6px;
+}
+
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--wood-border);
+  background: var(--wood-elevated);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chip-btn.selected {
+  background: var(--vermilion-soft);
+  border-color: var(--vermilion);
+  color: #FFD2C4;
+  font-weight: 700;
+}
+
+/* Accordion Connectors */
+.acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.acc-item {
+  background: var(--wood-card);
+  border: 1px solid var(--wood-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.acc-head {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 15px;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+}
+
+.acc-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.acc-tag {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.acc-role {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acc-body {
+  display: none;
+  padding: 0 15px 15px;
+  border-top: 1px dashed var(--wood-border);
+}
+
+.acc-item.open .acc-body { display: block; }
+
+.vs-box {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-top: 10px;
+}
+
+.vs-bad {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  margin-bottom: 5px;
+}
+
+.vs-good {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.vs-read {
+  font-size: 0.82rem;
+  color: var(--amber);
+  margin-top: 3px;
+}
+
+.acc-tip {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin: 9px 0 0;
+}
+
+/* 2. Focus Flashcard Deck */
+.filter-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.filter-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--wood-border);
+  background: var(--wood-card);
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--amber);
+  color: #130E0B;
+  border-color: var(--amber);
+  font-weight: 700;
+}
+
+.deck-stage {
+  background: linear-gradient(160deg, #2A201A 0%, #1C1511 100%);
+  border: 1.5px solid var(--wood-border);
+  border-radius: 18px;
+  padding: 20px 18px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.deck-stage.is-done {
+  border-color: var(--matcha);
+}
+
+.deck-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.deck-cat {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.deck-idx {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.deck-center {
+  margin: 18px 0;
+}
+
+.deck-ko {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.deck-jp {
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #FFF9F0;
+}
+
+.deck-read {
+  font-size: 0.88rem;
+  color: var(--amber);
+  margin-top: 8px;
+}
+
+.deck-note {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--wood-border);
+}
+
+.deck-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ctrl-btn {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--wood-border);
+  background: var(--wood-elevated);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ctrl-btn.stamp-btn {
+  background: var(--vermilion-soft);
+  border-color: var(--vermilion);
+  color: #FFD2C4;
+}
+
+.ctrl-btn.stamp-btn.stamped {
+  background: var(--matcha-soft);
+  border-color: var(--matcha);
+  color: var(--matcha);
+}
+
+.toggle-list-btn {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px dashed var(--wood-border);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-list {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mini-list.show { display: flex; }
+
+.mini-row {
+  background: var(--wood-card);
+  border: 1px solid var(--wood-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-row.active-row { border-color: var(--amber); }
+
+/* 3. Izakaya Master Dialogue Quiz */
+.master-box {
+  background: var(--wood-card);
+  border: 1px solid var(--wood-border);
+  border-radius: 16px;
+  padding: 18px 16px;
+}
+
+.master-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.master-avatar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--amber-soft);
+  border: 1.5px solid var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.bubble-master {
+  background: var(--bg);
+  border: 1px solid var(--wood-border);
+  border-radius: 4px 14px 14px 14px;
+  padding: 12px 14px;
+  flex: 1;
+}
+
+.bubble-who {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+
+.quiz-q {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.quiz-hint {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+.quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.opt-btn {
+  min-height: 48px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--wood-border);
+  background: var(--wood-elevated);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.opt-btn.correct {
+  background: var(--matcha-soft);
+  border-color: var(--matcha);
+  color: var(--matcha);
+}
+
+.opt-btn.wrong {
+  background: var(--vermilion-soft);
+  border-color: var(--vermilion);
+  color: #FFD2C4;
+}
+
+.quiz-fb {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--wood-border);
+  font-size: 0.88rem;
+  display: none;
+}
+
+.quiz-fb.show { display: block; }
+
+.next-btn {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--amber), var(--vermilion));
+  color: #130E0B;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.footer-cta {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.footer-note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* 4컷 웹툰 탭 */
+.wt-ep-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.wt-ep-btn {
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--wood-border);
+  background: #221A15;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.25;
+}
+.wt-ep-btn small {
+  font-size: 0.71rem;
+  font-weight: 500;
+  opacity: 0.84;
+}
+.wt-ep-btn.active {
+  background: linear-gradient(180deg, #3B2B21 0%, #2D2018 100%);
+  border-color: var(--amber);
+  color: #FFF4E1;
+  box-shadow: 0 0 0 1px rgba(242, 181, 86, 0.25);
+}
+.wt-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: #221A15;
+  border: 1px solid var(--wood-border);
+  border-radius: 12px;
+}
+.wt-meta-txt {
+  font-size: 0.88rem;
+  color: #EDE1D0;
+  font-weight: 600;
+  min-width: 0;
+}
+.wt-meta-txt span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.wt-read-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--amber);
+  background: transparent;
+  color: var(--amber);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wt-read-btn.done {
+  background: var(--amber);
+  color: #1B1410;
+}
+.wt-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wt-card {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--wood-border);
+  background: #1B1410;
+}
+.wt-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wt-foot {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* Video/Audio Storyboard tab */
+.vid-player-wrap {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--wood-border);
+  background: #0e0b09;
+  margin-bottom: 12px;
+}
+.vid-stage-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.vid-error-note {
+  padding: 10px 12px;
+  background: rgba(224, 90, 54, 0.14);
+  border-top: 1px solid rgba(224, 90, 54, 0.4);
+  color: #F5C6B4;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.vid-script {
+  background: linear-gradient(180deg, #281F19 0%, #1F1712 100%);
+  border: 1.5px solid var(--wood-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vid-line {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.vid-line.playing {
+  background: rgba(245, 176, 65, 0.14);
+  border-color: rgba(245, 176, 65, 0.65);
+}
+.vid-line-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.vid-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #1a120b;
+}
+.vid-role.staff { background: #F5B041; }
+.vid-role.guest { background: #6EC3FF; }
+.vid-jp {
+  font-size: 0.96rem;
+  color: #fff;
+  line-height: 1.45;
+}
+.vid-ko {
+  font-size: 0.82rem;
+  color: #F5DCA5;
+  line-height: 1.4;
+}
+.vid-pron {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+</style>
+</head>
+<body>
+
+<div class="scene-hero">
+  <img src="./izakaya_hero.png" alt="밤의 이자카야 카운터">
+  <div class="scene-overlay">
+    <div class="scene-inner">
+      <div>
+        <span class="scene-badge">후쿠오카 2박 3일 대비</span>
+        <h1 class="scene-title">상민님의 일본어 회화방</h1>
+        <p class="scene-sub">이자카야 카운터에서 한 문장씩 이어 말하기</p>
+      </div>
+      <div class="stamp-counter">
+        <div class="stamp-num" id="stat-phrases">0 / 16</div>
+        <div class="stamp-lbl">익힌 회화</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <nav class="plaque-nav" role="tablist">
+    <button class="plaque-btn active" data-tab="connect" role="tab">문장 잇기</button>
+    <button class="plaque-btn" data-tab="phrases" role="tab">회화집</button>
+    <button class="plaque-btn" data-tab="quiz" role="tab">퀴즈</button>
+    <button class="plaque-btn" data-tab="webtoon" role="tab">4컷 웹툰</button>
+    <button class="plaque-btn" data-tab="videos" role="tab">회화 영상</button>
+  </nav>
+
+  <!-- 1. 문장 잇기 -->
+  <section id="panel-connect" class="panel active">
+    <div class="bridge-board">
+      <div class="sec-head">
+        <h2 class="sec-title">문장 연결 다리 (조합 놀이)</h2>
+      </div>
+      <div class="bridge-blocks">
+        <span class="b-front" id="b-front"></span>
+        <span class="b-link" id="b-link"></span>
+        <span class="b-back" id="b-back"></span>
+      </div>
+      <div class="bridge-read" id="b-read"></div>
+      <div class="bridge-ko" id="b-ko"></div>
+
+      <div class="pick-row-lbl">1. 앞말 고르기</div>
+      <div class="chip-wrap" id="pick-front"></div>
+
+      <div class="pick-row-lbl">2. 연결 고리</div>
+      <div class="chip-wrap" id="pick-link"></div>
+
+      <div class="pick-row-lbl">3. 뒷말 고르기</div>
+      <div class="chip-wrap" id="pick-back"></div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">핵심 연결 표현 6가지 (눌러서 펼치기)</h2>
+    </div>
+    <div class="acc-list" id="acc-list"></div>
+  </section>
+
+  <!-- 2. 목찰 회화집 (카드 넘기기 집중 모드) -->
+  <section id="panel-phrases" class="panel">
+    <div class="filter-row" id="filter-row"></div>
+    <div class="deck-stage" id="deck-stage">
+      <div class="deck-top">
+        <span class="deck-cat" id="deck-cat"></span>
+        <span class="deck-idx" id="deck-idx"></span>
+      </div>
+      <div class="deck-center">
+        <div class="deck-ko" id="deck-ko"></div>
+        <div class="deck-jp" id="deck-jp"></div>
+        <div class="deck-read" id="deck-read"></div>
+        <div class="deck-note" id="deck-note"></div>
+      </div>
+      <div class="deck-controls">
+        <button class="ctrl-btn" id="btn-prev">← 이전</button>
+        <button class="ctrl-btn stamp-btn" id="btn-stamp">익힘 도장</button>
+        <button class="ctrl-btn" id="btn-next">다음 →</button>
+      </div>
+    </div>
+
+    <button class="toggle-list-btn" id="btn-toggle-list">전체 문장 목록 펼쳐보기 ▾</button>
+    <div class="mini-list" id="mini-list"></div>
+  </section>
+
+  <!-- 3. 주인장 퀴즈 -->
+  <section id="panel-quiz" class="panel">
+    <div class="master-box">
+      <div class="sec-head" style="margin-bottom:14px;">
+        <h2 class="sec-title" id="quiz-num">문제 1 / 6</h2>
+        <span style="font-size:0.84rem; color:var(--amber); font-weight:700;" id="quiz-score-pill">누적 0개 정답</span>
+      </div>
+
+      <div class="master-row">
+        <div class="master-avatar" aria-hidden="true">🍶</div>
+        <div class="bubble-master">
+          <div class="bubble-who">이자카야 주인장</div>
+          <div class="quiz-q" id="quiz-q"></div>
+          <div class="quiz-hint" id="quiz-hint"></div>
+        </div>
+      </div>
+
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-fb" id="quiz-fb"></div>
+      <button class="next-btn" id="quiz-next" style="display:none;">다음 손님 문장 →</button>
+    </div>
+  </section>
+
+  <!-- 4. 4컷 웹툰 -->
+  <section id="panel-webtoon" class="panel">
+    <div class="wt-ep-row" id="wt-ep-row"></div>
+    <div class="wt-meta">
+      <div class="wt-meta-txt" id="wt-meta-txt"></div>
+      <button class="wt-read-btn" id="wt-read-btn">읽음 표시</button>
+    </div>
+    <div class="wt-strip" id="wt-strip"></div>
+    <div class="wt-foot">새 웹툰이 완성되면 이 탭에 계속 쌓여요!</div>
+  </section>
+
+  <!-- 5. 회화 영상 -->
+  <section id="panel-videos" class="panel">
+    <div class="wt-ep-row" id="vid-ep-row"></div>
+    <div class="wt-meta">
+      <div class="wt-meta-txt" id="vid-meta-txt"></div>
+      <button class="wt-read-btn" id="vid-watch-btn">시청 완료</button>
+    </div>
+    <div class="vid-player-wrap" id="vid-player-wrap"></div>
+    <div class="vid-script" id="vid-script"></div>
+    <div class="wt-foot">영상을 재생하면 지금 나오는 대사가 아래 대본에서 하이라이트되고, 대사를 누르면 그 대사 구간부터 바로 재생돼요!</div>
+  </section>
+
+  <div class="footer-cta">
+    <div class="footer-note">상민님 전용 일본어 회화방 · 후쿠오카 여행 실전 회화</div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const fronts = [
+    {
+      id: "f1", label: "점심에 국수를 먹었는데",
+      jp_kedo: "昼(ひる)ごはんに うどんを 食(た)べた",
+      jp_te: "昼(ひる)ごはんに うどんを 食(た)べて",
+      jp_kara: "昼(ひる)ごはんに うどんを 食(た)べた",
+      read_kedo: "히루고항니 우동오 타베타",
+      read_te: "히루고항니 우동오 타베테",
+      read_kara: "히루고항니 우동오 타베타",
+      ko: "점심에 우동을"
+    },
+    {
+      id: "f2", label: "오늘 일이 좀 많아서",
+      jp_kedo: "今日(きょう)は 仕事(しごと)が 多(おお)かった",
+      jp_te: "今日(きょう)は 仕事(しごと)が 多(おお)くて",
+      jp_kara: "今日(きょう)は 仕事(しごと)が 多(おお)かった",
+      read_kedo: "쿄오와 시고토가 오오캇타",
+      read_te: "쿄오와 시고토가 오오쿠테",
+      read_kara: "쿄오와 시고토가 오오캇타",
+      ko: "오늘 일이 많"
+    },
+    {
+      id: "f3", label: "호텔에 짐을 맡기고",
+      jp_kedo: "ホテルに 荷物(にもつ)を 預(あず)けた",
+      jp_te: "ホテルに 荷物(にもつ)を 預(あず)けて",
+      jp_kara: "ホテルに 荷物(にもつ)を 預(あず)けた",
+      read_kedo: "호테루니 니모츠오 아즈케타",
+      read_te: "호테루니 니모츠오 아즈케테",
+      read_kara: "호테루니 니모츠오 아즈케타",
+      ko: "호텔에 짐을 맡겼"
+    },
+    {
+      id: "f4", label: "후쿠오카에 처음 왔는데",
+      jp_kedo: "福岡(ふくおか)に 初(はじ)めて 来(き)た",
+      jp_te: "福岡(ふくおか)に 初(はじ)めて 来(き)て",
+      jp_kara: "福岡(ふくおか)に 初(はじ)めて 来(き)た",
+      read_kedo: "후쿠오카니 하지메테 키타",
+      read_te: "후쿠오카니 하지메테 키테",
+      read_kara: "후쿠오카니 하지메테 키타",
+      ko: "후쿠오카에 처음 왔"
+    },
+    {
+      id: "f5", label: "쇼핑을 많이 해서",
+      jp_kedo: "買(か)い物(もの)を たくさん した",
+      jp_te: "買(か)い物(もの)を たくさん して",
+      jp_kara: "買(か)い物(もの)を たくさん した",
+      read_kedo: "카이모노오 타쿠상 시타",
+      read_te: "카이모노오 타쿠상 시테",
+      read_kara: "카이모노오 타쿠상 시타",
+      ko: "쇼핑을 많이 했"
+    }
+  ];
+
+  const links = [
+    { id: "kedo", label: "~는데 (けど)", jp: "んですけど、", read: "은데스케도,", ko: "는데," },
+    { id: "te", label: "~하고/해서 (て)", jp: "、", read: "", ko: "고(해서)," },
+    { id: "kara", label: "~니까 (から)", jp: "から、", read: "카라,", ko: "으니까," }
+  ];
+
+  const backs = [
+    {
+      id: "b1", label: "맛있고 배불렀어요",
+      jp: "おいしくて お腹(なか)が いっぱいに なりました。",
+      read: "오이시쿠테 오나카가 잇파이니 나리마시타.",
+      ko: "맛있고 배가 불렀어요."
+    },
+    {
+      id: "b2", label: "조금 피곤하지만 괜찮아요",
+      jp: "ちょっと 疲(つか)れたけど 大丈夫(だいじょうぶ)です。",
+      read: "춋토 츠카레타케도 다이죠오부데스.",
+      ko: "조금 피곤하지만 괜찮아요."
+    },
+    {
+      id: "b3", label: "이제 밥 먹으러 가요",
+      jp: "これから ごはんを 食(た)べに 行(い)きます。",
+      read: "코레카라 고항오 타베니 이키마스.",
+      ko: "이제 밥 먹으러 가요."
+    },
+    {
+      id: "b4", label: "추천 맛집이 있나요?",
+      jp: "おすすめの お店(みせ)は ありますか？",
+      read: "오스스메노 미세와 아리마스카?",
+      ko: "추천 맛집이 있나요?"
+    },
+    {
+      id: "b5", label: "면세도 같이 해 주세요",
+      jp: "免税(めんぜい)も お願(ねが)いします。",
+      read: "멘제이모 오네가이시마스.",
+      ko: "면세도 부탁드려요."
+    }
+  ];
+
+  let selFront = fronts[0].id, selLink = links[0].id, selBack = backs[0].id;
+
+  function renderBuilder() {
+    const f = fronts.find(x => x.id === selFront);
+    const l = links.find(x => x.id === selLink);
+    const b = backs.find(x => x.id === selBack);
+    const fJp = selLink === "te" ? f.jp_te : (selLink === "kara" ? f.jp_kara : f.jp_kedo);
+    const fRead = selLink === "te" ? f.read_te : (selLink === "kara" ? f.read_kara : f.read_kedo);
+
+    document.getElementById("b-front").textContent = fJp;
+    document.getElementById("b-link").textContent = selLink === "te" ? "(て 연결)" : l.jp;
+    document.getElementById("b-back").textContent = b.jp;
+    document.getElementById("b-read").textContent = `${fRead}${l.read ? " " + l.read : ""} ${b.read}`;
+    document.getElementById("b-ko").textContent = `${f.ko}${l.ko} ${b.ko}`;
+
+    const mk = (id, arr, cur, set) => {
+      const box = document.getElementById(id);
+      box.innerHTML = "";
+      arr.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "chip-btn" + (item.id === cur ? " selected" : "");
+        btn.textContent = item.label;
+        btn.onclick = () => { set(item.id); renderBuilder(); };
+        box.appendChild(btn);
+      });
+    };
+    mk("pick-front", fronts, selFront, v => selFront = v);
+    mk("pick-link", links, selLink, v => selLink = v);
+    mk("pick-back", backs, selBack, v => selBack = v);
+  }
+
+  const connectors = [
+    {
+      tag: "〜て / 〜で", role: "하고 · 해서 (나열/순서)",
+      bad: "おいしいです。安(やす)いです。",
+      good: "おいしくて 安(やす)いです。",
+      read: "오이시쿠테 야스이데스.",
+      tip: "형용사·동사를 끊지 않고 하나로 이어 줍니다. い형용사는 い→くて!"
+    },
+    {
+      tag: "〜けど / 〜が", role: "~는데 · ~지만 (화제 잇기)",
+      bad: "うどんを 食(た)べました。おいしかったです。",
+      good: "うどんを 食(た)べたんですけど、おいしかったです。",
+      read: "우동오 타베탄데스케도, 오이시캇타데스.",
+      tip: "상민님 예시 딱 그대로! 말문을 자연스럽게 이어 줄 때 만능이에요."
+    },
+    {
+      tag: "〜から / 〜ので", role: "~해서 · ~니까 (이유)",
+      bad: "寒(さむ)いです。温泉(おんせん)に 入(はい)ります。",
+      good: "寒(さむ)いから 温泉(おんせん)に 入(はい)ります。",
+      read: "사무이카라 온센니 하이리마스.",
+      tip: "이유를 말하고 바로 결론으로! ので는 조금 더 부드러운 느낌이에요."
+    },
+    {
+      tag: "〜てから", role: "~하고 나서 (순서)",
+      bad: "チェックインします。食事(しょくじ)します。",
+      good: "チェックインしてから 食事(しょくじ)します。",
+      read: "쳇쿠인시테카라 쇼쿠지시마스.",
+      tip: "여행 일정 말할 때 최고! '체크인하고 나서 밥 먹어요'."
+    },
+    {
+      tag: "〜たり 〜たり", role: "~하기도 하고 (여러 동작)",
+      bad: "買(か)い物(もの)します。お酒(さけ)を 飲(の)みます。",
+      good: "買(か)い物(もの)したり お酒(さけ)を 飲(の)んだりしました。",
+      read: "카이모노시타리 오사케오 논다리시마시타.",
+      tip: "오늘 뭐 했는지 두세 가지를 묶어 말할 때 편해요."
+    },
+    {
+      tag: "だから / でも", role: "그래서 · 하지만 (문장 앞)",
+      bad: "(단문 나열)",
+      good: "おいしいです。だから もう一杯(いっぱい) 飲(の)みます。",
+      read: "오이시이데스. 다카라 모오 잇파이 노미마스.",
+      tip: "한 번 끊고 だから(그래서)·でも(하지만)·それから(그러고 나서)로 이어요."
+    }
+  ];
+
+  function renderConnectors() {
+    const box = document.getElementById("acc-list");
+    box.innerHTML = "";
+    connectors.forEach((c, idx) => {
+      const item = document.createElement("div");
+      item.className = "acc-item" + (idx === 0 ? " open" : "");
+      item.innerHTML = `
+        <button class="acc-head">
+          <div class="acc-left">
+            <span class="acc-tag">${c.tag}</span>
+            <span class="acc-role">${c.role}</span>
+          </div>
+          <span style="color:var(--ink-muted);">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="vs-box">
+            <div class="vs-bad">${c.bad}</div>
+            <div class="vs-good">${c.good}</div>
+            <div class="vs-read">${c.read}</div>
+          </div>
+          <p class="acc-tip">${c.tip}</p>
+        </div>
+      `;
+      item.querySelector(".acc-head").onclick = () => item.classList.toggle("open");
+      box.appendChild(item);
+    });
+  }
+
+  const phrases = [
+    { id: "p1", cat: "일상 연결", jp: "昼(ひる)ごはんに うどんを 食(た)べたんですけど、おいしくて お腹(なか)が いっぱいに なりました。", read: "히루고항니 우동오 타베탄데스케도, 오이시쿠테 오나카가 잇파이니 나리마시타.", ko: "오늘 점심은 국수를 먹었는데, 맛있고 배가 불렀어요.", note: "상민님 예시! ~たんですけど(먹었는데) + ~くて(맛있고) 두 번 연결" },
+    { id: "p2", cat: "일상 연결", jp: "明日(あした)は 晴(は)れだから、散歩(さんぽ)してから カフェに 行(い)きたいです。", read: "아시타와 하레다카라, 산포시테카라 카훼니 이키타이데스.", ko: "내일은 맑으니까 산책하고 나서 카페에 가고 싶어요.", note: "だから(맑으니까) + てから(산책하고 나서)" },
+    { id: "p3", cat: "공항·이동", jp: "すみません、この荷物(にもつ)を ホテルまで 送(おく)っていただけますか？", read: "스미마셍, 코노 니모츠오 호테루마데 오쿳테 이타다케마스카?", ko: "저기요, 이 짐을 호텔까지 보내 주실 수 있나요?", note: "12/18 연습! 물건은 荷物(にもつ)" },
+    { id: "p4", cat: "공항·이동", jp: "MKホテルまで 行(い)くには、何番(なんばん)の バスに 乗(の)ればいいですか？", read: "엠케이 호테루마데 이쿠니와, 난반노 바스니 노레바 이이데스카?", ko: "MK호텔까지 가려면 몇 번 버스를 타야 하나요?", note: "12/18 연습! 何番(なんばん, 몇 번)" },
+    { id: "p5", cat: "공항·이동", jp: "そこまで どのくらい かかりますか？", read: "소코마데 도노쿠라이 카카리스카?", ko: "거기까지 얼마나 걸리나요?", note: "12/18 연습! 방금 언급한 곳은 そこ" },
+    { id: "p6", cat: "호텔 체크인", jp: "すみません、予約(よやく)しました。名前(なまえ)は パク・サンミンです。", read: "스미마셍, 요야쿠시마시타. 나마에와 파쿠 상민데스.", ko: "저기요, 예약했어요. 이름은 박상민입니다.", note: "12/18 완벽 문장!" },
+    { id: "p7", cat: "호텔 체크인", jp: "朝(あさ)ごはんは 何時(なんじ)からですか？ それから、Wi-Fiの パスワードも 教(おし)えてください。", read: "아사고항와 난지카라데스카? 소레카라, 와이화이노 파스와-도모 오시에테 쿠다사이.", ko: "조식은 몇 시부터인가요? 그리고 와이파이 비밀번호도 알려 주세요.", note: "12/18 연습 + それから(그리고)로 질문 잇기" },
+    { id: "p8", cat: "호텔 체크인", jp: "チェックアウト後(ご)に 荷物(にもつ)を 預(あず)けられますか？", read: "쳇쿠아우토고니 니모츠오 아즈케라레마스카?", ko: "체크아웃 후에 짐을 맡길 수 있나요?", note: "12/29 귀국날 꼭 쓸 표현" },
+    { id: "p9", cat: "식당·이자카야", jp: "すみません、まず 生(なま)ビールを 二(ふた)つ お願(ねが)いします。", read: "스미마셍, 마즈 나마비-루오 후타츠 오네가이시마스.", ko: "저기요, 우선 생맥주 두 잔 부탁드려요.", note: "12/8·12/11 연습!" },
+    { id: "p10", cat: "식당·이자카야", jp: "これは とても おいしかったので、もう 一(ひと)つ ください。", read: "코레와 토테모 오이시캇타노데, 모오 히토츠 쿠다사이.", ko: "이건 정말 맛있어서 하나 더 주세요.", note: "~ので(~해서)로 추가 주문하기" },
+    { id: "p11", cat: "식당·이자카야", jp: "おすすめは 何(なん)ですか？ 辛(から)くない ものが いいんですけど。", read: "오스스메와 난데스카? 카라쿠나이 모노가 이인데스케도.", ko: "추천 메뉴가 뭐예요? 안 매운 걸로 먹고 싶은데요.", note: "조건 덧붙일 때 ~んですけど" },
+    { id: "p12", cat: "식당·이자카야", jp: "ごちそうさまでした！ お会計(かいけい) お願(ねが)いします。", read: "고치소오사마데시타! 오카이케이 오네가이시마스.", ko: "잘 먹었습니다! 계산 부탁드려요.", note: "식사 마치고 나올 때 세트 인사" },
+    { id: "p13", cat: "회사·업무", jp: "今日(きょう)は 新入(しんにゅう)社員(しゃいん)の 教育(きょういく)があって、とても 忙(いそが)しかったです。", read: "쿄오와 신뉴샤인노 쿄오이쿠가 앗테, 토테모 이소가시캇타데스.", ko: "오늘은 신입사원 교육이 있어서 정말 바빴어요.", note: "12/14 연습 + があって(있어서)" },
+    { id: "p14", cat: "회사·업무", jp: "少(すこ)し 難(むずか)しかったけど、みんな よく 理解(りかい)できました。", read: "스코시 무즈카시캇타케도, 민나 요쿠 리카이데키마시타.", ko: "조금 어려웠지만 다들 잘 이해했어요.", note: "12/14 연습 + けど(~지만)" },
+    { id: "p15", cat: "일상 연결", jp: "週末(しゅうまつ)は 温泉(おんせん)に 入(はい)ったり、おいしい ものを 食(た)べたり したいです。", read: "슈마츠와 온센니 하잇타리, 오이시이 모노오 타베타리 시타이데스.", ko: "주말에는 온천도 하고 맛있는 것도 먹고 싶어요.", note: "~たり ~たり(~하기도 하고)" },
+    { id: "p16", cat: "일상 연결", jp: "福岡(ふくおか)は 二泊(にはく)三日(みっか)だから、ゆっくり 楽(たの)しめそうです。", read: "후쿠오카와 니하쿠 믹카다카라, 윳쿠리 타노시메소오데스.", ko: "후쿠오카는 2박 3일이라서 느긋하게 즐길 수 있을 것 같아요.", note: "12/27~29 일정! だから(~라서)" },
+    { id: "p17", cat: "공항·이동", jp: "すみません、中洲川端駅(なかすかわばたえき)に 行(い)きたいんですけど、何番(なんばん)出口(でぐち)が 近(ちか)いですか？", read: "스미마셍, 나카스카와바타에키니 이키타인데스케도, 난반 데구치가 치카이데스카?", ko: "저기요, 나카스카와바타역에 가고 싶은데 몇 번 출구가 가까워요?", note: "가고 싶은데(~たいんですけど) + 몇 번 출구(何番出口)" },
+    { id: "p18", cat: "공항·이동", jp: "交通系(こうつうけい)ICカードを チャージしたいんですけど、どこで できますか？", read: "코오츠우케이 아이시-카-도오 챠-지시타인데스케도, 도코데 데키마스카?", ko: "교통카드 충전하고 싶은데 어디서 할 수 있나요?", note: "스이카·이코카·하야카켄 충전할 때 만능 문장!" },
+    { id: "p19", cat: "호텔 체크인", jp: "チェックインは まだですけど、先(さき)に 荷物(にもつ)だけ 預(あず)けられますか？", read: "쳇쿠인와 마다데스케도, 사키니 니모츠다케 아즈케라레마스카?", ko: "체크인은 아직인데 먼저 짐만 맡길 수 있나요?", note: "12/27 16시 전 MK호텔 도착 시 바로 쓰기 좋아요" },
+    { id: "p20", cat: "호텔 체크인", jp: "すみません、タオルを もう 二枚(にまい) いただけますか？", read: "스미마셍, 타오루오 모오 니마이 이타다케마스카?", ko: "저기요, 수건 두 장만 더 주실 수 있나요?", note: "수건·종이처럼 얇은 건 枚(まい)로 세요" },
+    { id: "p21", cat: "식당·이자카야", jp: "二人(ふたり)で 予約(よやく)したんですけど、パク・サンミンと 申(もう)します。", read: "후타리데 요야쿠시탄데스케도, 파쿠 상민토 모오시마스.", ko: "두 명으로 예약했는데, 박상민이라고 합니다.", note: "나카스 뱃놀이·카와타로·만보우 몬자야끼 입장할 때!" },
+    { id: "p22", cat: "식당·이자카야", jp: "すみません、韓国語(かんこくご)か 写真(しゃしん)が ついた メニューは ありますか？", read: "스미마셍, 칸코쿠고카 샤신가 츠이타 메뉴-와 아리마스카?", ko: "저기요, 한국어나 사진이 있는 메뉴판 있나요?", note: "AかB = A 아니면 B" },
+    { id: "p23", cat: "식당·이자카야", jp: "お水(みず)を 二(ふた)つと、取(と)り皿(ざら)も お願(ねが)いします。", read: "오미즈오 후타츠토, 토리자라모 오네가이시마스.", ko: "물 두 잔하고 앞접시도 부탁드려요.", note: "앞접시는 取り皿(とりざら), ~と ~も로 묶어 요청" },
+    { id: "p24", cat: "쇼핑·면세", jp: "これ、免税(めんぜい)に なりますか？ パスポートは ここに あります。", read: "코레, 멘제이니 나리마스카? 파스포-토와 코코니 아리마스.", ko: "이거 면세 되나요? 여권은 여기 있어요.", note: "돈키호테 나카스점 필수 문장!" },
+    { id: "p25", cat: "쇼핑·면세", jp: "クレジットカードは 使(つか)えますか？ それから、袋(ふくろ)も 一(ひと)つ ください。", read: "쿠레짓토 카-도와 츠카에마스카? 소레카라, 후쿠로모 히토츠 쿠다사이.", ko: "신용카드 되나요? 그리고 봉투도 하나 주세요.", note: "카드는 使えますか(쓸 수 있나요?), 봉투는 袋(ふくろ)" },
+    { id: "p26", cat: "쇼핑·면세", jp: "すみません、これと 同(おな)じ もので 他(ほか)の 色(いろ)は ありますか？", read: "스미마셍, 코레토 오나지 모노데 호카노 이로와 아리마스카?", ko: "저기요, 이거랑 같은 걸로 다른 색깔 있나요?", note: "同じ(おなじ, 같은) + 他の色(ほかのいろ, 다른 색)" },
+    { id: "p27", cat: "온천·관광", jp: "大人(おとな) 二人(ふたり)ですけど、タオルは 料金(りょうきん)に 含(ふく)まれていますか？", read: "오토나 후타리데스케도, 타오루와 료오킨니 후쿠마레테 이마스카?", ko: "어른 두 명인데, 수건은 요금에 포함되어 있나요?", note: "12/28 나미하노유 온천 카운터에서 딱 쓰기 좋은 표현" },
+    { id: "p28", cat: "온천·관광", jp: "すみません、写真(しゃしん)を 一枚(いちまい) 撮(と)って いただけますか？", read: "스미마셍, 샤신오 이치마이 톳테 이타다케마스카?", ko: "저기요, 사진 한 장만 찍어 주실 수 있나요?", note: "친구분과 둘이 다자이후·나카스 강변에서 찍을 때!" }
+  ];
+
+  const categories = ["전체", "일상 연결", "공항·이동", "호텔 체크인", "식당·이자카야", "쇼핑·면세", "온천·관광", "회사·업무"];
+  let activeCat = "전체", cardIdx = 0, showAll = false;
+
+  function filtered() {
+    return activeCat === "전체" ? phrases : phrases.filter(p => p.cat === activeCat);
+  }
+
+  function countDone() {
+    let n = 0;
+    phrases.forEach(p => { if (localStorage.getItem("learned_" + p.id) === "1") n++; });
+    document.getElementById("stat-phrases").textContent = `${n} / ${phrases.length}`;
+  }
+
+  function renderDeck() {
+    const fBox = document.getElementById("filter-row");
+    fBox.innerHTML = "";
+    categories.forEach(cat => {
+      const b = document.createElement("button");
+      b.className = "filter-btn" + (cat === activeCat ? " active" : "");
+      b.textContent = cat;
+      b.onclick = () => { activeCat = cat; cardIdx = 0; renderDeck(); };
+      fBox.appendChild(b);
+    });
+
+    const list = filtered();
+    if (cardIdx >= list.length) cardIdx = 0;
+    const cur = list[cardIdx];
+    const done = localStorage.getItem("learned_" + cur.id) === "1";
+
+    const stage = document.getElementById("deck-stage");
+    stage.className = "deck-stage" + (done ? " is-done" : "");
+    document.getElementById("deck-cat").textContent = cur.cat;
+    document.getElementById("deck-idx").textContent = `${cardIdx + 1} / ${list.length}`;
+    document.getElementById("deck-ko").textContent = cur.ko;
+    document.getElementById("deck-jp").textContent = cur.jp;
+    document.getElementById("deck-read").textContent = cur.read;
+    document.getElementById("deck-note").textContent = cur.note;
+
+    const sBtn = document.getElementById("btn-stamp");
+    sBtn.className = "ctrl-btn stamp-btn" + (done ? " stamped" : "");
+    sBtn.textContent = done ? "✓ 익힘 완료" : "익힘 도장";
+    sBtn.onclick = () => {
+      if (done) localStorage.removeItem("learned_" + cur.id);
+      else localStorage.setItem("learned_" + cur.id, "1");
+      countDone();
+      renderDeck();
+    };
+
+    document.getElementById("btn-prev").onclick = () => {
+      cardIdx = (cardIdx - 1 + list.length) % list.length;
+      renderDeck();
+    };
+    document.getElementById("btn-next").onclick = () => {
+      cardIdx = (cardIdx + 1) % list.length;
+      renderDeck();
+    };
+
+    const mBox = document.getElementById("mini-list");
+    mBox.className = "mini-list" + (showAll ? " show" : "");
+    mBox.innerHTML = "";
+    list.forEach((p, idx) => {
+      const d = localStorage.getItem("learned_" + p.id) === "1";
+      const row = document.createElement("div");
+      row.className = "mini-row" + (idx === cardIdx ? " active-row" : "");
+      row.innerHTML = `
+        <div style="min-width:0;">
+          <div style="font-size:0.9rem; font-weight:700; color:var(--ink);">${p.ko}</div>
+          <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:2px;">${p.jp}</div>
+        </div>
+        <span style="flex-shrink:0; font-size:0.82rem; font-weight:700; color:${d ? "var(--matcha)" : "var(--ink-muted)"};">${d ? "✓" : "→"}</span>
+      `;
+      row.onclick = () => { cardIdx = idx; renderDeck(); window.scrollTo({ top: 180, behavior: "smooth" }); };
+      mBox.appendChild(row);
+    });
+  }
+
+  document.getElementById("btn-toggle-list").onclick = () => {
+    showAll = !showAll;
+    document.getElementById("btn-toggle-list").textContent = showAll ? "목록 접기 ▴" : "전체 문장 목록 펼쳐보기 ▾";
+    renderDeck();
+  };
+
+  // Quiz
+  const quizzes = [
+    { id: "q1", q: "うどんを 食(た)べた( ___ )、おいしかったです。", hint: "우동을 먹었'는데', 맛있었어요.", opts: ["んですけど", "から", "たり", "でも"], ans: 0, exp: "~たんですけど(~했는데)를 쓰면 부드럽게 이어집니다!" },
+    { id: "q2", q: "この ラーメンは おいし( ___ ) 安(やす)いです。", hint: "이 라멘은 맛있'고' 싸요.", opts: ["くて", "けど", "から", "たり"], ans: 0, exp: "형용사 나열은 い를 くて로 바꿔서 おいしくて!" },
+    { id: "q3", q: "チェックインし( ___ ) ごはんを 食(た)べます。", hint: "체크인하'고 나서' 밥을 먹어요.", opts: ["てから", "けど", "たり", "だから"], ans: 0, exp: "순서를 말할 땐 ~てから(~하고 나서)!" },
+    { id: "q4", q: "今日(きょう)は 寒(さむ)い( ___ ) 温泉(おんせん)に 入(はい)ります。", hint: "오늘은 추우'니까' 온천에 들어가요.", opts: ["から", "て", "たり", "でも"], ans: 0, exp: "이유(~니까)는 から!" },
+    { id: "q5", q: "MKホテルまで 行(い)くには、( ___ )の バスに 乗(の)ればいいですか？", hint: "MK호텔까지 가려면 '몇 번' 버스를 타면 되나요?", opts: ["何番(なんばん)", "何本(なんぼん)", "何時(なんじ)", "どこ"], ans: 0, exp: "버스 번호는 何番(なんばん)!" },
+    { id: "q6", q: "空港(くうこう)から 10分(じゅっぷん)です。( ___ ) すぐ 着(つ)きますよ。", hint: "공항에서 10분이에요. '그래서' 금방 도착해요.", opts: ["だから", "でも", "けど", "てから"], ans: 0, exp: "문장 맨 앞에서 '그래서'는 だから!" },
+    { id: "q7", q: "二人(ふたり)で 予約(よやく)し( ___ )、パク・サンミンです。", hint: "두 명으로 예약했'는데', 박상민입니다.", opts: ["たんですけど", "てから", "たいから", "たり"], ans: 0, exp: "예약 상황을 말하며 이름을 잇는 ~たんですけど!" },
+    { id: "q8", q: "すみません、写真(しゃしん)を 撮(と)っ( ___ ) いただけますか？", hint: "저기요, 사진 좀 찍어 주실 수 있나요?", opts: ["て", "たら", "てから", "から"], ans: 0, exp: "부탁할 땐 동사 て형 + いただけますか!" },
+    { id: "q9", q: "これ、( ___ )に なりますか？ パスポート 持(も)っています。", hint: "이거, '면세' 되나요? 여권 가지고 있어요.", opts: ["免税(めんぜい)", "会計(かいけい)", "予約(よやく)", "荷物(にもつ)"], ans: 0, exp: "돈키호테·쇼핑 필수 단어 免税(めんぜい)!" },
+    { id: "q10", q: "チェックインは まだ( ___ )、荷物(にもつ)だけ 預(あず)けられますか？", hint: "체크인은 아직인'데', 짐만 맡길 수 있나요?", opts: ["ですけど", "だから", "てから", "ので"], ans: 0, exp: "명사/아직 상태 + ですけど(~인데)로 자연스럽게 연결해요!" }
+  ];
+
+  let qIdx = 0, answered = false;
+
+  function updateQuizScore() {
+    let s = 0;
+    quizzes.forEach(q => { if (localStorage.getItem("quiz_ok_" + q.id) === "1") s++; });
+    document.getElementById("quiz-score-pill").textContent = `누적 ${s}개 정답`;
+  }
+
+  function renderQuiz() {
+    answered = false;
+    const q = quizzes[qIdx];
+    document.getElementById("quiz-num").textContent = `문제 ${qIdx + 1} / ${quizzes.length}`;
+    document.getElementById("quiz-q").textContent = q.q;
+    document.getElementById("quiz-hint").textContent = q.hint;
+
+    const fb = document.getElementById("quiz-fb");
+    fb.className = "quiz-fb";
+    fb.textContent = "";
+    document.getElementById("quiz-next").style.display = "none";
+
+    const oBox = document.getElementById("quiz-opts");
+    oBox.innerHTML = "";
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (answered) return;
+        answered = true;
+        if (i === q.ans) {
+          btn.classList.add("correct");
+          localStorage.setItem("quiz_ok_" + q.id, "1");
+          fb.textContent = "오, 딱 맞아요! " + q.exp;
+        } else {
+          btn.classList.add("wrong");
+          oBox.children[q.ans].classList.add("correct");
+          fb.textContent = "아쉬워요! " + q.exp;
+        }
+        fb.classList.add("show");
+        document.getElementById("quiz-next").style.display = "block";
+        updateQuizScore();
+      };
+      oBox.appendChild(btn);
+    });
+  }
+
+  document.getElementById("quiz-next").onclick = () => {
+    qIdx = (qIdx + 1) % quizzes.length;
+    renderQuiz();
+  };
+
+  // --- 4컷 웹툰 ---
+  const webtoonEpisodes = [
+    {
+      id: "ep2",
+      tab: "2화 · 공항·쇼핑·온천",
+      sub: "귀염뽀작 애니 · 4컷",
+      title: "2화: 공항 택시 → 돈키호테 → 온천",
+      desc: "후쿠오카 여행 필수 4장면 · 한자 옆 히라가나 완비",
+      imgs: ["./webtoon/ep2_1.jpg", "./webtoon/ep2_2.jpg", "./webtoon/ep2_3.jpg", "./webtoon/ep2_4.jpg"],
+    },
+    {
+      id: "ep1",
+      tab: "1화 · 체크인·이자카야",
+      sub: "따뜻한 웹툰 · 4컷",
+      title: "1화: 호텔 체크인 → 나카스 이자카야",
+      desc: "2026-12-27 첫 번째 에피소드 · 생맥주 2잔 포인트 포함",
+      imgs: ["./webtoon/ep1_1.jpg", "./webtoon/ep1_2.jpg", "./webtoon/ep1_3.jpg", "./webtoon/ep1_4.jpg"],
+    },
+  ];
+  let wtIdx = 0;
+
+  function renderWebtoon() {
+    const ep = webtoonEpisodes[wtIdx];
+    const row = document.getElementById("wt-ep-row");
+    row.innerHTML = "";
+    webtoonEpisodes.forEach((item, i) => {
+      const done = localStorage.getItem("webtoon_read_" + item.id) === "1";
+      const btn = document.createElement("button");
+      btn.className = "wt-ep-btn" + (i === wtIdx ? " active" : "");
+      btn.innerHTML = (done ? "✓ " : "") + item.tab + "<small>" + item.sub + "</small>";
+      btn.onclick = () => {
+        wtIdx = i;
+        renderWebtoon();
+      };
+      row.appendChild(btn);
+    });
+
+    const meta = document.getElementById("wt-meta-txt");
+    meta.innerHTML = ep.title + "<span>" + ep.desc + "</span>";
+
+    const readBtn = document.getElementById("wt-read-btn");
+    const isRead = localStorage.getItem("webtoon_read_" + ep.id) === "1";
+    readBtn.className = "wt-read-btn" + (isRead ? " done" : "");
+    readBtn.textContent = isRead ? "✓ 읽음" : "읽음 표시";
+    readBtn.onclick = () => {
+      const key = "webtoon_read_" + ep.id;
+      if (localStorage.getItem(key) === "1") {
+        localStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, "1");
+      }
+      renderWebtoon();
+    };
+
+    const strip = document.getElementById("wt-strip");
+    strip.innerHTML = "";
+    ep.imgs.forEach((src, i) => {
+      const fig = document.createElement("figure");
+      fig.className = "wt-card";
+      const im = document.createElement("img");
+      im.src = src;
+      im.alt = ep.title + " " + (i + 1) + "컷";
+      im.loading = "lazy";
+      fig.appendChild(im);
+      strip.appendChild(fig);
+    });
+  }
+
+  const videoEpisodes = [
+    {
+      id: "ep3",
+      tab: "EP.03 · 명란밥·츠케멘",
+      sub: "20대 초반 알바 · 34초",
+      title: "EP.03: 아침 명란밥 & 츠케멘 주문하기",
+      desc: "모닝 세트·단품 안내 → 세트 주문 → 면 양 확인 · 대사를 누르면 그 구간부터 바로 재생",
+      video: "./videos/ep3.mp4",
+      poster: "./videos/ep3_poster.jpg",
+      lines: [
+        { t: 3.2, end: 7.6, role: "staff", who: "점원", jp: "おはようございます！モーニングは、セットメニューと単品(たんぴん)がございます。", ko: "좋은 아침이에요! 모닝은 세트 메뉴랑 단품이 있어요.", pron: "오하요-고자이마스! 모-닌구와, 셋토메뉴-토 탄핀가 고자이마스" },
+        { t: 8.0, end: 9.55, role: "guest", who: "손님", jp: "セットは何(なに)がつきますか？", ko: "세트는 뭐가 같이 나오나요?", pron: "셋토와 나니가 츠키마스카?" },
+        { t: 10.9, end: 13.3, role: "staff", who: "점원", jp: "つけ麺(めん)と明太(めんたい)ご飯(はん)のセットです。", ko: "츠케멘이랑 명란밥 세트예요.", pron: "츠케멘토 멘타이고한노 셋토데스" },
+        { t: 13.8, end: 15.45, role: "staff", who: "점원", jp: "単品(たんぴん)でも頼(たの)めますよ。", ko: "단품으로도 주문하실 수 있어요.", pron: "탄핀데모 타노메마스요" },
+        { t: 16.6, end: 18.9, role: "guest", who: "손님", jp: "じゃあ、セットをひとつお願(ねが)いします。", ko: "그럼 세트로 하나 부탁합니다.", pron: "쟈-, 셋토오 히토츠 오네가이시마스" },
+        { t: 21.8, end: 25.55, role: "staff", who: "점원", jp: "かしこまりました！麺(めん)の量(りょう)は普通(ふつう)でよろしいですか？", ko: "알겠습니다! 면 양은 보통으로 드릴까요?", pron: "카시코마리마시타! 멘노 료-와 후츠-데 요로시이데스카?" },
+        { t: 25.8, end: 27.85, role: "guest", who: "손님", jp: "はい、普通(ふつう)でお願(ねが)いします！", ko: "네, 보통으로 부탁합니다!", pron: "하이, 후츠-데 오네가이시마스!" },
+      ],
+    },
+    {
+      id: "ep2",
+      tab: "EP.02 · 계산·카드결제",
+      sub: "20대 초반 알바 · 35초",
+      title: "EP.02: 모츠나베 계산하기 · 카드 결제",
+      desc: "젊은 알바생 느낌 · 대사를 누르면 그 구간부터 바로 재생돼요",
+      video: "./videos/ep2.mp4",
+      poster: "./videos/ep2_poster.jpg",
+      lines: [
+        { t: 3.0, end: 6.05, role: "guest", who: "손님", jp: "すみません、お会計(かいけい)お願(ねが)いします！", ko: "저기요, 계산 부탁드립니다!", pron: "스미마센, 오카이케이 오네가이시마스!" },
+        { t: 6.25, end: 8.7, role: "staff", who: "점원", jp: "はい！かしこまりました。", ko: "네! 알겠습니다.", pron: "하이! 카시코마리마시타" },
+        { t: 11.5, end: 13.35, role: "guest", who: "손님", jp: "カード使(つか)えますか？", ko: "카드 쓸 수 있나요?", pron: "카도 츠카에마스카?" },
+        { t: 13.6, end: 17.4, role: "staff", who: "점원", jp: "はい、大丈夫(だいじょうぶ)です！こちらにタッチお願(ねが)いします。", ko: "네, 됩니다! 여기로 터치해 주세요.", pron: "하이 다이죠부데스! 코치라니 탓치 오네가이시마스" },
+        { t: 21.9, end: 23.95, role: "staff", who: "점원", jp: "レシートはいりますか？", ko: "영수증 드릴까요?", pron: "레시토와 이리마스카?" },
+        { t: 24.1, end: 26.8, role: "guest", who: "손님", jp: "大丈夫(だいじょうぶ)です。ごちそうさまでした！", ko: "괜찮아요. 잘 먹었습니다!", pron: "다이죠부데스. 고치소사마데시타!" },
+        { t: 27.4, end: 30.3, role: "staff", who: "점원", jp: "ありがとうございました！", ko: "감사합니다!", pron: "아리가토 고자이마시타!" },
+      ],
+    },
+    {
+      id: "ep1",
+      tab: "EP.01 · 자리·주문",
+      sub: "모츠나베 입문 · 38초",
+      title: "EP.01: 모츠나베 자리 안내 · 메뉴 · 주문",
+      desc: "입장 안내 → 추천 메뉴 → 주문 · 대사를 누르면 그 구간부터 바로 재생",
+      video: "./videos/ep1.mp4",
+      poster: "./videos/ep1_poster.jpg",
+      lines: [
+        { t: 4.0, end: 6.75, role: "staff", who: "점원", jp: "いらっしゃいませ！何名様(なんめいさま)ですか？", ko: "어서 오세요! 몇 분이세요?", pron: "이랏샤이마세! 난메이사마데스카?" },
+        { t: 7.0, end: 8.9, role: "guest", who: "손님", jp: "一人(ひとり)です。", ko: "혼자예요.", pron: "히토리데스" },
+        { t: 9.4, end: 11.75, role: "staff", who: "점원", jp: "こちらのお席(せき)へどうぞ！", ko: "이쪽 자리로 앉으세요!", pron: "코치라노 오세키에 도조!" },
+        { t: 13.6, end: 16.7, role: "staff", who: "점원", jp: "もつ鍋(なべ)は、醤油(しょうゆ)と味噌(みそ)が人気(にんき)です。", ko: "모츠나베는 간장과 된장이 인기예요.", pron: "모츠나베와 쇼유토 미소가 닌키데스" },
+        { t: 16.9, end: 19.3, role: "guest", who: "손님", jp: "おすすめはどちらですか？", ko: "추천 메뉴는 어느 쪽인가요?", pron: "오스스메와 도치라데스카?" },
+        { t: 19.9, end: 24.0, role: "staff", who: "점원", jp: "初(はじ)めてなら、醤油味(しょうゆあじ)がおすすめです！", ko: "처음이시면 간장 맛을 추천해요!", pron: "하지메테나라 쇼유아지가 오스스메데스!" },
+        { t: 25.3, end: 29.35, role: "guest", who: "손님", jp: "じゃあ、醤油味(しょうゆあじ)を一(ひと)つと、生(なま)ビールお願(ねが)いします！", ko: "그럼 간장 맛 하나랑 생맥주 주세요!", pron: "쟈아 쇼유아지오 히토츠토 나마비루 오네가이시마스!" },
+        { t: 29.9, end: 34.05, role: "staff", who: "점원", jp: "かしこまりました！少々(しょうしょう)お待(ま)ちください。", ko: "알겠습니다! 잠시만 기다려 주세요.", pron: "카시코마리마시타! 쇼쇼 오마치쿠다사이" },
+      ],
+    },
+  ];
+  let vidIdx = 0;
+
+  function updateVideoChrome() {
+    const ep = videoEpisodes[vidIdx];
+    const row = document.getElementById("vid-ep-row");
+    Array.from(row.children).forEach((btn, i) => {
+      const item = videoEpisodes[i];
+      const done = localStorage.getItem("video_watched_" + item.id) === "1";
+      btn.className = "wt-ep-btn" + (i === vidIdx ? " active" : "");
+      btn.innerHTML = (done ? "✓ " : "") + item.tab + "<small>" + item.sub + "</small>";
+    });
+    const wBtn = document.getElementById("vid-watch-btn");
+    const isWatched = localStorage.getItem("video_watched_" + ep.id) === "1";
+    wBtn.className = "wt-read-btn" + (isWatched ? " done" : "");
+    wBtn.textContent = isWatched ? "✓ 시청함" : "시청 완료";
+  }
+
+  function renderVideos() {
+    const ep = videoEpisodes[vidIdx];
+
+    const row = document.getElementById("vid-ep-row");
+    row.innerHTML = "";
+    videoEpisodes.forEach((item, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.onclick = () => {
+        if (i === vidIdx) return;
+        vidIdx = i;
+        renderVideos();
+      };
+      row.appendChild(btn);
+    });
+    updateVideoChrome();
+
+    const meta = document.getElementById("vid-meta-txt");
+    meta.innerHTML = ep.title + "<span>" + ep.desc + "</span>";
+
+    const wBtn = document.getElementById("vid-watch-btn");
+    wBtn.onclick = () => {
+      const key = "video_watched_" + ep.id;
+      if (localStorage.getItem(key) === "1") {
+        localStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, "1");
+      }
+      updateVideoChrome();
+    };
+
+    const wrap = document.getElementById("vid-player-wrap");
+    wrap.innerHTML = "";
+    const vid = document.createElement("video");
+    vid.className = "vid-stage-video";
+    vid.controls = true;
+    vid.playsInline = true;
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("webkit-playsinline", "");
+    vid.preload = "metadata";
+    vid.poster = ep.poster;
+    vid.src = ep.video;
+    vid.setAttribute("aria-label", ep.title + " 회화 영상");
+    wrap.appendChild(vid);
+    vid.load();
+
+    const sc = document.getElementById("vid-script");
+    sc.innerHTML = "";
+    const lineEls = ep.lines.map((line) => {
+      const div = document.createElement("div");
+      div.className = "vid-line";
+      div.setAttribute("role", "button");
+      div.setAttribute("tabindex", "0");
+      div.innerHTML =
+        '<div class="vid-line-top">' +
+          '<span class="vid-role ' + line.role + '">' + line.who + '</span>' +
+          '<span class="vid-jp">' + line.jp + '</span>' +
+        '</div>' +
+        '<div class="vid-ko">' + line.ko + ' <span class="vid-pron">[' + line.pron + ']</span></div>';
+      const jump = () => {
+        const seek = () => {
+          try { vid.currentTime = line.t; } catch (e) {}
+          const p = vid.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        };
+        if (vid.readyState >= 1) seek();
+        else vid.addEventListener("loadedmetadata", seek, { once: true });
+      };
+      div.onclick = jump;
+      div.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          jump();
+        }
+      };
+      sc.appendChild(div);
+      return div;
+    });
+
+    vid.addEventListener("timeupdate", () => {
+      const ct = vid.currentTime;
+      let active = -1;
+      for (let i = 0; i < ep.lines.length; i++) {
+        const ln = ep.lines[i];
+        if (ct >= ln.t && (ln.end == null || ct < ln.end)) active = i;
+      }
+      lineEls.forEach((el, i) => el.classList.toggle("playing", i === active));
+    });
+
+    vid.addEventListener("ended", () => {
+      localStorage.setItem("video_watched_" + ep.id, "1");
+      updateVideoChrome();
+    });
+
+    vid.addEventListener("error", () => {
+      let note = document.getElementById("vid-error-note");
+      if (!note) {
+        note = document.createElement("div");
+        note.id = "vid-error-note";
+        note.className = "vid-error-note";
+        wrap.appendChild(note);
+      }
+      note.textContent = "영상을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+    });
+  }
+
+  document.querySelectorAll(".plaque-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".plaque-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    };
+  });
+
+  renderBuilder();
+  renderConnectors();
+  renderDeck();
+  renderQuiz();
+  renderWebtoon();
+  renderVideos();
+  countDone();
+  updateQuizScore();
+})();
+</script>
+</body>
+</html>
