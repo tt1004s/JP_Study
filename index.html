@@ -150,7 +150,7 @@ html, body {
 /* Wooden Menu Plaques (목찰 탭) */
 .plaque-nav {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: 5px;
   margin-bottom: 18px;
 }
@@ -198,11 +198,13 @@ html, body {
   border-color: var(--gold);
 }
 
-/* 모바일: 6탭을 3×2 목찰 그리드로 깔끔하게 (가로 스크롤 없음) */
-@media (max-width: 600px) {
+/* 모바일·태블릿: 9탭을 3×3 목찰 그리드로 깔끔하게 (가로 스크롤 없음) */
+@media (max-width: 760px) {
   .plaque-nav {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+@media (max-width: 600px) {
   .plaque-btn {
     min-height: 46px;
     font-size: 0.76rem;
@@ -1148,6 +1150,116 @@ html, body {
 .nt-arrow { color: var(--vermilion); margin-right: 5px; font-weight: 700; }
 .nt-n { color: #FFF9F0; font-weight: 700; }
 .nt-p { display: block; color: var(--ink-muted); margin-top: 2px; }
+/* 기초 · 문법 · 사케 (뮤즈 공부방 커리큘럼) */
+.study-card {
+  background: var(--wood-card);
+  border: 1px solid var(--wood-border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.study-card .sec-head { margin-bottom: 12px; }
+.study-note {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+.kana-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.kana-row.few { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kana-cell {
+  background: var(--bg);
+  border: 1px solid var(--wood-border);
+  border-radius: 10px;
+  padding: 8px 2px 6px;
+  text-align: center;
+  min-height: 62px;
+}
+.kana-cell.empty { background: transparent; border-color: transparent; }
+.kana-ch { font-size: 1.15rem; font-weight: 700; color: #FFF9F0; line-height: 1.3; }
+.kana-ch .kata { color: var(--amber); font-size: 0.95rem; }
+.kana-read { font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.word-chip {
+  background: var(--bg);
+  border: 1px solid var(--wood-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.word-jp { font-size: 1rem; font-weight: 700; color: #FFF9F0; line-height: 1.5; }
+.word-read { font-size: 0.8rem; color: var(--amber); margin-top: 2px; }
+.word-ko { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; }
+.rule-item {
+  background: var(--bg);
+  border: 1px solid var(--wood-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 8px;
+}
+.rule-title { font-size: 0.95rem; font-weight: 800; color: var(--gold); }
+.rule-body { font-size: 0.88rem; color: var(--ink); margin-top: 4px; line-height: 1.6; }
+.speak-btn {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--wood-border);
+  background: var(--amber-soft);
+  color: var(--gold);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.deck-listen-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+.ex-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.ex-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--wood-border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.ex-main { flex: 1; min-width: 0; }
+.ex-jp { font-size: 1rem; font-weight: 700; color: #FFF9F0; line-height: 1.6; }
+.ex-read { font-size: 0.82rem; color: var(--amber); margin-top: 2px; }
+.ex-ko { font-size: 0.86rem; color: var(--ink-muted); margin-top: 2px; }
+.grammar-desc { font-size: 0.9rem; color: var(--ink); line-height: 1.65; margin-top: 10px; }
+.sake-line {
+  background: var(--bg);
+  border: 1px solid var(--wood-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 8px;
+}
+.sake-line-top { display: flex; align-items: flex-start; gap: 10px; }
+.sake-jp { flex: 1; font-size: 1.02rem; font-weight: 700; color: #FFF9F0; line-height: 1.65; }
+.sake-read { font-size: 0.82rem; color: var(--amber); margin-top: 3px; }
+.sake-ko { display: none; font-size: 0.88rem; color: var(--ink-muted); margin-top: 6px; line-height: 1.6; }
+.sake-line.show-ko .sake-ko { display: block; }
+.ko-toggle-btn {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--wood-border);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -1162,7 +1274,7 @@ html, body {
         <p class="scene-sub">이자카야 카운터에서 한 문장씩 이어 말하기</p>
       </div>
       <div class="stamp-counter">
-        <div class="stamp-num" id="stat-phrases">0 / 16</div>
+        <div class="stamp-num" id="stat-phrases">0 / 76</div>
         <div class="stamp-lbl">익힌 회화</div>
       </div>
     </div>
@@ -1173,6 +1285,9 @@ html, body {
   <nav class="plaque-nav" role="tablist">
     <button class="plaque-btn active" data-tab="connect" role="tab">문장 잇기</button>
     <button class="plaque-btn" data-tab="phrases" role="tab">회화집</button>
+    <button class="plaque-btn" data-tab="basics" role="tab">기초</button>
+    <button class="plaque-btn" data-tab="grammar" role="tab">문법</button>
+    <button class="plaque-btn" data-tab="sake" role="tab">사케</button>
     <button class="plaque-btn" data-tab="quiz" role="tab">퀴즈</button>
     <button class="plaque-btn" data-tab="webtoon" role="tab">4컷 웹툰</button>
     <button class="plaque-btn" data-tab="videos" role="tab">회화 영상</button>
@@ -1222,6 +1337,9 @@ html, body {
         <div class="deck-jp" id="deck-jp"></div>
         <div class="deck-read" id="deck-read"></div>
         <div class="deck-note" id="deck-note"></div>
+        <div class="deck-listen-row">
+          <button class="speak-btn" id="btn-listen" type="button" aria-label="일본어 발음 듣기">🔊 듣기</button>
+        </div>
       </div>
       <div class="deck-controls">
         <button class="ctrl-btn" id="btn-prev">← 이전</button>
@@ -1234,7 +1352,25 @@ html, body {
     <div class="mini-list" id="mini-list"></div>
   </section>
 
-  <!-- 3. 주인장 퀴즈 -->
+  <!-- 3. 기초 -->
+  <section id="panel-basics" class="panel">
+    <div id="basics-content"></div>
+  </section>
+
+  <!-- 4. 문법 -->
+  <section id="panel-grammar" class="panel">
+    <div class="sec-head">
+      <h2 class="sec-title">문법 11과 (눌러서 펼치기)</h2>
+    </div>
+    <div class="acc-list" id="grammar-list"></div>
+  </section>
+
+  <!-- 5. 사케 -->
+  <section id="panel-sake" class="panel">
+    <div id="sake-content"></div>
+  </section>
+
+  <!-- 6. 주인장 퀴즈 -->
   <section id="panel-quiz" class="panel">
     <div class="master-box">
       <div class="sec-head" style="margin-bottom:14px;">
@@ -1257,7 +1393,7 @@ html, body {
     </div>
   </section>
 
-  <!-- 4. 4컷 웹툰 -->
+  <!-- 7. 4컷 웹툰 -->
   <section id="panel-webtoon" class="panel">
     <div class="wt-ep-row" id="wt-ep-row"></div>
     <div class="wt-meta">
@@ -1268,7 +1404,7 @@ html, body {
     <div class="wt-foot">새 웹툰이 완성되면 이 탭에 계속 쌓여요!</div>
   </section>
 
-  <!-- 5. 회화 영상 -->
+  <!-- 8. 회화 영상 -->
   <section id="panel-videos" class="panel">
     <div class="wt-ep-row" id="vid-ep-row"></div>
     <div class="wt-meta">
@@ -1280,7 +1416,7 @@ html, body {
     <div class="wt-foot">영상을 재생하면 지금 나오는 대사가 아래 대본에서 하이라이트되고, 대사를 누르면 그 대사 구간부터 바로 재생돼요!</div>
   </section>
 
-  <!-- 6. 노트·기록 -->
+  <!-- 9. 노트·기록 -->
   <section id="panel-notes" class="panel">
     <div class="note-intro">
       <div class="sec-head" style="margin-bottom:6px;">
@@ -1527,14 +1663,74 @@ html, body {
     { id: "p25", cat: "쇼핑·면세", jp: "クレジットカードは 使(つか)えますか？ それから、袋(ふくろ)も 一(ひと)つ ください。", read: "쿠레짓토 카-도와 츠카에마스카? 소레카라, 후쿠로모 히토츠 쿠다사이.", ko: "신용카드 되나요? 그리고 봉투도 하나 주세요.", note: "카드는 使えますか(쓸 수 있나요?), 봉투는 袋(ふくろ)" },
     { id: "p26", cat: "쇼핑·면세", jp: "すみません、これと 同(おな)じ もので 他(ほか)の 色(いろ)は ありますか？", read: "스미마셍, 코레토 오나지 모노데 호카노 이로와 아리마스카?", ko: "저기요, 이거랑 같은 걸로 다른 색깔 있나요?", note: "同じ(おなじ, 같은) + 他の色(ほかのいろ, 다른 색)" },
     { id: "p27", cat: "온천·관광", jp: "大人(おとな) 二人(ふたり)ですけど、タオルは 料金(りょうきん)に 含(ふく)まれていますか？", read: "오토나 후타리데스케도, 타오루와 료오킨니 후쿠마레테 이마스카?", ko: "어른 두 명인데, 수건은 요금에 포함되어 있나요?", note: "12/28 나미하노유 온천 카운터에서 딱 쓰기 좋은 표현" },
-    { id: "p28", cat: "온천·관광", jp: "すみません、写真(しゃしん)を 一枚(いちまい) 撮(と)って いただけますか？", read: "스미마셍, 샤신오 이치마이 톳테 이타다케마스카?", ko: "저기요, 사진 한 장만 찍어 주실 수 있나요?", note: "친구분과 둘이 다자이후·나카스 강변에서 찍을 때!" }
+    { id: "p28", cat: "온천·관광", jp: "すみません、写真(しゃしん)を 一枚(いちまい) 撮(と)って いただけますか？", read: "스미마셍, 샤신오 이치마이 톳테 이타다케마스카?", ko: "저기요, 사진 한 장만 찍어 주실 수 있나요?", note: "친구분과 둘이 다자이후·나카스 강변에서 찍을 때!" },
+    { id: "p29", cat: "인사·기본", jp: "おはようございます。", read: "오하요오 고자이마스.", ko: "좋은 아침이에요.", note: "아침 인사. 호텔 조식·프런트에서 먼저 건네기" },
+    { id: "p30", cat: "인사·기본", jp: "こんにちは。", read: "곤니치와.", ko: "안녕하세요. (낮 인사)", note: "낮 시간대 기본 인사" },
+    { id: "p31", cat: "인사·기본", jp: "こんばんは。", read: "곤방와.", ko: "안녕하세요. (저녁 인사)", note: "저녁에 가게 들어갈 때" },
+    { id: "p32", cat: "인사·기본", jp: "ありがとうございます。助(たす)かりました。", read: "아리가토오 고자이마스. 타스카리마시타.", ko: "감사합니다. 큰 도움이 됐어요.", note: "助かりました(타스카리마시타)는 '덕분에 살았어요' 느낌" },
+    { id: "p33", cat: "인사·기본", jp: "すみません、ちょっと 聞(き)いてもいいですか？", read: "스미마셍, 춋토 키이테모 이이데스카?", ko: "저기요, 잠깐 여쭤봐도 될까요?", note: "질문 전 쿠션 표현. ~てもいいですか(~해도 될까요?)" },
+    { id: "p34", cat: "인사·기본", jp: "日本語(にほんご)は 少(すこ)しだけ 分(わ)かります。", read: "니혼고와 스코시다케 와카리마스.", ko: "일본어는 조금만 알아요.", note: "少しだけ(스코시다케, 조금만)" },
+    { id: "p35", cat: "인사·기본", jp: "もう 少(すこ)し ゆっくり 話(はな)してください。", read: "모오 스코시 윳쿠리 하나시테 쿠다사이.", ko: "조금만 천천히 말해 주세요.", note: "ゆっくり(윳쿠리, 천천히)" },
+    { id: "p36", cat: "인사·기본", jp: "韓国(かんこく)から 来(き)ました。", read: "칸코쿠카라 키마시타.", ko: "한국에서 왔어요.", note: "~から来ました(~에서 왔어요)" },
+    { id: "p37", cat: "인사·기본", jp: "初(はじ)めまして。パク・サンミンと 申(もう)します。", read: "하지메마시테. 파쿠 상민토 모오시마스.", ko: "처음 뵙겠습니다. 박상민이라고 합니다.", note: "申します(모오시마스)는 '말씀드립니다' 겸양 표현" },
+    { id: "p38", cat: "인사·기본", jp: "また 来(き)ますね。ありがとうございました。", read: "마타 키마스네. 아리가토오 고자이마시타.", ko: "또 올게요. 감사했습니다.", note: "가게 나올 때 기분 좋게 마무리하는 인사" },
+    { id: "p39", cat: "길 묻기", jp: "駅(えき)は どこですか？", read: "에키와 도코데스카?", ko: "역은 어디예요?", note: "どこ(도코, 어디). 가장 기본 길 묻기" },
+    { id: "p40", cat: "길 묻기", jp: "この 住所(じゅうしょ)まで どう 行(い)けばいいですか？", read: "코노 쥬우쇼마데 도오 이케바 이이데스카?", ko: "이 주소까지 어떻게 가면 되나요?", note: "화면 주소 보여주며 묻기. どう行けば(도오 이케바)" },
+    { id: "p41", cat: "길 묻기", jp: "まっすぐ 行(い)って、次(つぎ)の 角(かど)を 右(みぎ)に 曲(ま)がってください。", read: "맛스구 잇테, 츠기노 카도오 미기니 마갓테 쿠다사이.", ko: "곧장 가서 다음 모퉁이에서 오른쪽으로 도세요.", note: "안내를 들을 때 알아듣기용. 右(미기, 오른쪽)↔左(히다리, 왼쪽)" },
+    { id: "p42", cat: "길 묻기", jp: "ここから 歩(ある)いて 何分(なんぷん)くらいですか？", read: "코코카라 아루이테 난푼쿠라이데스카?", ko: "여기서 걸어서 몇 분 정도예요?", note: "歩いて(아루이테, 걸어서), 何分(난푼, 몇 분)" },
+    { id: "p43", cat: "길 묻기", jp: "近(ちか)くに コンビニは ありますか？", read: "치카쿠니 콘비니와 아리마스카?", ko: "근처에 편의점 있나요?", note: "近くに(치카쿠니, 근처에) + ありますか(있나요?)" },
+    { id: "p44", cat: "길 묻기", jp: "バス停(てい)は あちらですか？", read: "바스테이와 아치라데스카?", ko: "버스 정류장은 저쪽인가요?", note: "あちら(아치라, 저쪽). 손가락으로 가리키며 확인" },
+    { id: "p45", cat: "길 묻기", jp: "この 電車(でんしゃ)は 博多駅(はかたえき)に 止(と)まりますか？", read: "코노 덴샤와 하카타에키니 토마리마스카?", ko: "이 전철 하카타역에 서나요?", note: "止まりますか(토마리마스카, 서나요?). 급행 탈 때 필수 확인" },
+    { id: "p46", cat: "길 묻기", jp: "すみません、道(みち)に 迷(まよ)ってしまいました。", read: "스미마셍, 미치니 마욧테 시마이마시타.", ko: "저기요, 길을 잃어버렸어요.", note: "迷ってしまいました(마욧테 시마이마시타, 잃어버렸어요)" },
+    { id: "p47", cat: "관광", jp: "入場券(にゅうじょうけん)を 二枚(にまい)ください。", read: "뉴우죠오켄오 니마이 쿠다사이.", ko: "입장권 두 장 주세요.", note: "표는 枚(마이)로 세요. 二枚(니마이, 두 장)" },
+    { id: "p48", cat: "관광", jp: "何時(なんじ)まで 開(あ)いていますか？", read: "난지마데 아이테 이마스카?", ko: "몇 시까지 열어요?", note: "何時まで(난지마데, 몇 시까지)" },
+    { id: "p49", cat: "관광", jp: "ここで 写真(しゃしん)を 撮(と)ってもいいですか？", read: "코코데 샤신오 톳테모 이이데스카?", ko: "여기서 사진 찍어도 되나요?", note: "촬영 금지 구역 확인용. ~てもいいですか" },
+    { id: "p50", cat: "관광", jp: "一番(いちばん) 人気(にんき)の スポットは どこですか？", read: "이치반 닌키노 스폿토와 도코데스카?", ko: "가장 인기 있는 스폿은 어디예요?", note: "一番人気(이치반 닌키, 가장 인기)" },
+    { id: "p51", cat: "관광", jp: "お土産(みやげ)に おすすめの ものは ありますか？", read: "오미야게니 오스스메노 모노와 아리마스카?", ko: "기념품으로 추천할 만한 거 있나요?", note: "お土産(오미야게, 기념품·선물)" },
+    { id: "p52", cat: "관광", jp: "ガイドツアーは 何時(なんじ)からですか？", read: "가이드 츠아와 난지카라데스카?", ko: "가이드 투어는 몇 시부터예요?", note: "何時から(난지카라, 몇 시부터)" },
+    { id: "p53", cat: "관광", jp: "景色(けしき)が とても きれいですね。", read: "케시키가 토테모 키레이데스네.", ko: "경치가 정말 예쁘네요.", note: "景色(케시키, 경치). 옆 사람과 공감 한마디" },
+    { id: "p54", cat: "관광", jp: "もう 少(すこ)し 見(み)て 回(まわ)りたいです。", read: "모오 스코시 미테 마와리타이데스.", ko: "조금 더 둘러보고 싶어요.", note: "見て回る(미테 마와루, 둘러보다) + ~たい(하고 싶다)" },
+    { id: "p55", cat: "긴급·병원", jp: "気分(きぶん)が 悪(わる)いです。少(すこ)し 休(やす)みたいです。", read: "키분가 와루이데스. 스코시 야스미타이데스.", ko: "몸이 안 좋아요. 조금 쉬고 싶어요.", note: "気分が悪い(키분가 와루이, 컨디션이 나쁘다)" },
+    { id: "p56", cat: "긴급·병원", jp: "近(ちか)くに 病院(びょういん)か 薬局(やっきょく)は ありますか？", read: "치카쿠니 뵤오인카 얏쿄쿠와 아리마스카?", ko: "근처에 병원이나 약국 있나요?", note: "病院(뵤오인, 병원), 薬局(얏쿄쿠, 약국)" },
+    { id: "p57", cat: "긴급·병원", jp: "お腹(なか)が 痛(いた)いです。薬(くすり)は ありますか？", read: "오나카가 이타이데스. 쿠스리와 아리마스카?", ko: "배가 아파요. 약 있나요?", note: "痛い(이타이, 아프다). 머리·목은 頭(아타마)·喉(노도)" },
+    { id: "p58", cat: "긴급·병원", jp: "熱(ねつ)があるみたいです。体温計(たいおんけい)を 貸(か)してください。", read: "네츠가 아루 미타이데스. 타이온케이오 카시테 쿠다사이.", ko: "열이 있는 것 같아요. 체온계 빌려주세요.", note: "熱(네츠, 열), 貸してください(카시테 쿠다사이, 빌려주세요)" },
+    { id: "p59", cat: "긴급·병원", jp: "財布(さいふ)を なくしてしまいました。", read: "사이후오 나쿠시테 시마이마시타.", ko: "지갑을 잃어버렸어요.", note: "なくしてしまいました(나쿠시테 시마이마시타, 잃어버렸어요)" },
+    { id: "p60", cat: "긴급·병원", jp: "パスポートを 落(お)としました。どうすればいいですか？", read: "파스포오토오 오토시마시타. 도오 스레바 이이데스카?", ko: "여권을 떨어뜨렸어요. 어떻게 하면 되나요?", note: "落としました(오토시마시타, 떨어뜨렸어요)" },
+    { id: "p61", cat: "긴급·병원", jp: "助(たす)けてください！救急車(きゅうきゅうしゃ)を 呼(よ)んでください。", read: "타스케테 쿠다사이! 큐우큐우샤오 욘데 쿠다사이.", ko: "도와주세요! 구급차 불러주세요.", note: "긴급 상황 핵심 문장. 救急車(큐우큐우샤, 구급차)" },
+    { id: "p62", cat: "긴급·병원", jp: "アレルギーがあるので、甲殻類(こうかくるい)は 食(た)べられません。", read: "아레루기이가 아루노데, 코오카쿠루이와 타베라레마셍.", ko: "알레르기가 있어서 갑각류는 못 먹어요.", note: "먹을 수 없다=食べられません(타베라레마셍). 재료만 바꿔 응용" },
+    { id: "p63", cat: "사케·이자카야", jp: "おすすめの 日本酒(にほんしゅ)は ありますか？", read: "오스스메노 니혼슈와 아리마스카?", ko: "추천 사케 있나요?", note: "日本酒(니혼슈)는 사케의 정식 명칭" },
+    { id: "p64", cat: "사케·이자카야", jp: "辛口(からくち)で、すっきりした ものが いいです。", read: "카라쿠치데, 슷키리시타 모노가 이이데스.", ko: "드라이하고 깔끔한 걸로 주세요.", note: "辛口(카라쿠치, 드라이)↔甘口(아마쿠치, 달콤)" },
+    { id: "p65", cat: "사케·이자카야", jp: "純米酒(じゅんまいしゅ)を 一合(いちごう)ください。", read: "쥰마이슈오 이치고오 쿠다사이.", ko: "준마이슈 1고(180ml) 주세요.", note: "一合(이치고오)는 약 180ml, 사케 기본 단위" },
+    { id: "p66", cat: "사케·이자카야", jp: "冷酒(れいしゅ)で お願(ねが)いします。", read: "레이슈데 오네가이시마스.", ko: "차갑게 주세요.", note: "冷酒(레이슈, 차게 마시는 사케)" },
+    { id: "p67", cat: "사케·이자카야", jp: "熱燗(あつかん)も できますか？", read: "아츠칸모 데키마스카?", ko: "뜨겁게 데워서도 되나요?", note: "熱燗(아츠칸, 뜨겁게 데운 사케). 미지근하게는 ぬる燗(누루칸)" },
+    { id: "p68", cat: "사케·이자카야", jp: "飲(の)み比(くら)べセットは ありますか？", read: "노미쿠라베 셋토와 아리마스카?", ko: "시음 비교 세트 있나요?", note: "飲み比べ(노미쿠라베, 마셔 비교하기)" },
+    { id: "p69", cat: "사케·이자카야", jp: "この お酒(さけ)は 香(かお)りが とても いいですね。", read: "코노 오사케와 카오리가 토테모 이이데스네.", ko: "이 술 향이 정말 좋네요.", note: "香り(카오리, 향). 주인장 기분 좋아지는 한마디" },
+    { id: "p70", cat: "사케·이자카야", jp: "お通(とお)しは 料金(りょうきん)に 含(ふく)まれていますか？", read: "오토오시와 료오킨니 후쿠마레테 이마스카?", ko: "오토시(기본 안주)는 요금에 포함돼 있나요?", note: "お通し(오토오시)는 이자카야 기본 안주·자리값" },
+    { id: "p71", cat: "카페·디저트", jp: "アイスコーヒーを 一(ひと)つください。", read: "아이스 코오히이오 히토츠 쿠다사이.", ko: "아이스 커피 하나 주세요.", note: "하나=一つ(히토츠). 음료 주문 기본형" },
+    { id: "p72", cat: "카페·디저트", jp: "砂糖(さとう)と ミルクは 要(い)りません。", read: "사토오토 미루쿠와 이리마셍.", ko: "설탕과 우유는 필요 없어요.", note: "要りません(이리마셍, 필요 없어요)" },
+    { id: "p73", cat: "카페·디저트", jp: "おすすめの ケーキは どれですか？", read: "오스스메노 케이키와 도레데스카?", ko: "추천 케이크는 어느 거예요?", note: "どれ(도레, 어느 것). 진열장 가리키며" },
+    { id: "p74", cat: "카페·디저트", jp: "店内(てんない)で 食(た)べられますか？席(せき)は ありますか？", read: "텐나이데 타베라레마스카? 세키와 아리마스카?", ko: "매장에서 먹을 수 있나요? 자리 있나요?", note: "店内(텐나이, 매장 안), 席(세키, 자리)" },
+    { id: "p75", cat: "카페·디저트", jp: "テイクアウトで お願(ねが)いします。", read: "테이쿠아우토데 오네가이시마스.", ko: "테이크아웃으로 부탁해요.", note: "포장은 テイクアウト 또는 持ち帰り(모치카에리)" },
+    { id: "p76", cat: "카페·디저트", jp: "甘(あま)さ 控(ひか)えめの ものは ありますか？", read: "아마사 히카에메노 모노와 아리마스카?", ko: "덜 단 거 있나요?", note: "甘さ控えめ(아마사 히카에메, 단맛 약하게)" }
   ];
 
-  const categories = ["전체", "일상 연결", "공항·이동", "호텔 체크인", "식당·이자카야", "쇼핑·면세", "온천·관광", "회사·업무"];
+  const categories = ["전체", "인사·기본", "일상 연결", "공항·이동", "호텔 체크인", "식당·이자카야", "사케·이자카야", "카페·디저트", "쇼핑·면세", "온천·관광", "관광", "길 묻기", "긴급·병원", "회사·업무"];
   let activeCat = "전체", cardIdx = 0, showAll = false;
 
   function filtered() {
     return activeCat === "전체" ? phrases : phrases.filter(p => p.cat === activeCat);
+  }
+
+  function speakJa(text) {
+    if (!("speechSynthesis" in window)) return;
+    const clean = String(text).replace(/\([^)]*\)/g, "");
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "ja-JP";
+    u.rate = 0.85;
+    const voice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.indexOf("ja") === 0);
+    if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u);
   }
 
   function countDone() {
@@ -1567,6 +1763,7 @@ html, body {
     document.getElementById("deck-jp").textContent = cur.jp;
     document.getElementById("deck-read").textContent = cur.read;
     document.getElementById("deck-note").textContent = cur.note;
+    document.getElementById("btn-listen").onclick = () => speakJa(cur.jp);
 
     const sBtn = document.getElementById("btn-stamp");
     sBtn.className = "ctrl-btn stamp-btn" + (done ? " stamped" : "");
@@ -2098,6 +2295,269 @@ html, body {
     renderNotes();
   });
   renderNotes();
+  // --- 기초 ---
+  const kanaRows = [
+    [["あ","ア","a · 아"],["い","イ","i · 이"],["う","ウ","u · 우"],["え","エ","e · 에"],["お","オ","o · 오"]],
+    [["か","カ","ka · 카"],["き","キ","ki · 키"],["く","ク","ku · 쿠"],["け","ケ","ke · 케"],["こ","コ","ko · 코"]],
+    [["さ","サ","sa · 사"],["し","シ","shi · 시"],["す","ス","su · 스"],["せ","セ","se · 세"],["そ","ソ","so · 소"]],
+    [["た","タ","ta · 타"],["ち","チ","chi · 치"],["つ","ツ","tsu · 츠"],["て","テ","te · 테"],["と","ト","to · 토"]],
+    [["な","ナ","na · 나"],["に","ニ","ni · 니"],["ぬ","ヌ","nu · 누"],["ね","ネ","ne · 네"],["の","ノ","no · 노"]],
+    [["は","ハ","ha · 하"],["ひ","ヒ","hi · 히"],["ふ","フ","fu · 후"],["へ","ヘ","he · 헤"],["ほ","ホ","ho · 호"]],
+    [["ま","マ","ma · 마"],["み","ミ","mi · 미"],["む","ム","mu · 무"],["め","メ","me · 메"],["も","モ","mo · 모"]],
+    [["や","ヤ","ya · 야"],null,["ゆ","ユ","yu · 유"],null,["よ","ヨ","yo · 요"]],
+    [["ら","ラ","ra · 라"],["り","リ","ri · 리"],["る","ル","ru · 루"],["れ","レ","re · 레"],["ろ","ロ","ro · 로"]],
+    [["わ","ワ","wa · 와"],null,null,["を","ヲ","wo · 오"],["ん","ン","n · 응/ㄴ"]]
+  ];
+  const basicWords = {
+    numbers: [
+      ["一(いち)","이치","1"],["二(に)","니","2"],["三(さん)","산","3"],["四(よん/し)","욘/시","4"],
+      ["五(ご)","고","5"],["六(ろく)","로쿠","6"],["七(なな/しち)","나나/시치","7"],["八(はち)","하치","8"],
+      ["九(きゅう/く)","큐우/쿠","9"],["十(じゅう)","쥬우","10"],["百(ひゃく)","햐쿠","100"],
+      ["千(せん)","센","1,000"],["万(まん)","만","10,000"]
+    ],
+    weekdays: [
+      ["月曜日(げつようび)","게츠요오비","월요일"],["火曜日(かようび)","카요오비","화요일"],
+      ["水曜日(すいようび)","스이요오비","수요일"],["木曜日(もくようび)","모쿠요오비","목요일"],
+      ["金曜日(きんようび)","킨요오비","금요일"],["土曜日(どようび)","도요오비","토요일"],
+      ["日曜日(にちようび)","니치요오비","일요일"]
+    ],
+    time: [
+      ["何時(なんじ)","난지","몇 시"],["〜時(じ)","~지","~시"],["〜分(ふん/ぷん)","~훈/푼","~분"],
+      ["半(はん)","항","반 (30분)"],["午前(ごぜん)","고젠","오전"],["午後(ごご)","고고","오후"],
+      ["今(いま)","이마","지금"],["今日(きょう)","쿄오","오늘"],["明日(あした)","아시타","내일"],
+      ["昨日(きのう)","키노오","어제"]
+    ],
+    questions: [
+      ["何(なに/なん)","나니/낭","무엇"],["どこ","도코","어디"],["いつ","이츠","언제"],
+      ["だれ","다레","누구"],["なぜ","나제","왜"],["どう","도오","어떻게"],
+      ["いくら","이쿠라","얼마"],["どれ","도레","어느 것"]
+    ],
+    places: [
+      ["ここ","코코","여기"],["そこ","소코","거기"],["あそこ","아소코","저기"],
+      ["右(みぎ)","미기","오른쪽"],["左(ひだり)","히다리","왼쪽"],["前(まえ)","마에","앞"],
+      ["後(うし)ろ","우시로","뒤"],["上(うえ)","우에","위"],["下(した)","시타","아래"],
+      ["近(ちか)く","치카쿠","근처"]
+    ]
+  };
+  const pronRules = [
+    ["1. 장음 (길게 늘이기)", "모음을 한 박자 더 길게 발음해요. おばさん(오바상, 아주머니)과 おばあさん(오바아상, 할머니)은 길이로 뜻이 갈려요. 東京(とうきょう, 토오쿄오)처럼 う가 장음을 만들기도 해요."],
+    ["2. 촉음 っ (한 박자 막기)", "작은 っ는 소리를 한 박자 막았다가 터뜨려요. きって(킷테, 우표), ずっと(즛토, 쭉)처럼 다음 자음을 세게 내는 느낌이에요."],
+    ["3. ん (뒤 소리에 따라 변하기)", "ん은 뒤에 오는 소리에 따라 ㅁ·ㄴ·ㅇ처럼 달라져요. かんぱい(캄파이, 건배), ほん(홍, 책)처럼 입 모양만 살짝 닫아도 자연스러워요."],
+    ["4. 조사 は·へ·を 발음", "조사로 쓰일 때 は는 '와', へ는 '에', を는 '오'로 읽어요. 私は(와타시와), 駅へ(에키에), 水を(미즈오)가 대표 예예요."],
+    ["5. 주의할 소리", "つ는 '츠', ふ는 입술을 가볍게 모아 '후', ら행은 혀를 가볍게 튕겨요. じ와 ぢ, ず와 づ는 지금은 같은 소리로 읽어요. 장음·촉음을 빼먹으면 다른 단어가 되니 박자를 세어 읽어 보세요."]
+  ];
+
+  function wordGrid(items) {
+    return `<div class="word-grid">` + items.map(w =>
+      `<div class="word-chip"><div class="word-jp">${w[0]}</div><div class="word-read">${w[1]}</div><div class="word-ko">${w[2]}</div></div>`
+    ).join("") + `</div>`;
+  }
+
+  function renderBasics() {
+    const kana = kanaRows.map(row =>
+      `<div class="kana-row">` + row.map(c => c
+        ? `<div class="kana-cell"><div class="kana-ch">${c[0]} <span class="kata">${c[1]}</span></div><div class="kana-read">${c[2]}</div></div>`
+        : `<div class="kana-cell empty"></div>`
+      ).join("") + `</div>`
+    ).join("");
+    document.getElementById("basics-content").innerHTML = `
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">히라가나 · 가타카나 46자</h2></div>
+        ${kana}
+        <p class="study-note">왼쪽이 히라가나, 주황색이 가타카나예요. 탁음은 점 두 개를 붙여 소리가 탁해져요: がぎぐげご(가기구게고), ざじずぜぞ(자지즈제조), だぢづでど(다지즈데도), ばびぶべぼ(바비부베보). 반탁음은 동그라미를 붙인 ぱぴぷぺぽ(파피푸페포)예요. 요음은 작은 ゃゅょ를 붙여 한 박자로 읽어요: きゃきゅきょ(캬큐쿄), しゃしゅしょ(샤슈쇼), ちゃちゅちょ(챠츄쵸).</p>
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">숫자</h2></div>
+        ${wordGrid(basicWords.numbers)}
+        <p class="study-note">가격을 들을 때는 千(센, 천)과 万(만, 만) 단위를 먼저 잡으면 편해요. 예: 三千円(산젠엔, 3천 엔), 一万円(이치만엔, 1만 엔).</p>
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">요일</h2></div>
+        ${wordGrid(basicWords.weekdays)}
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">시간 표현</h2></div>
+        ${wordGrid(basicWords.time)}
+        <p class="study-note">예: 七時半(시치지항, 7시 반), 午後三時(고고 산지, 오후 3시).</p>
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">필수 의문사</h2></div>
+        ${wordGrid(basicWords.questions)}
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">위치 단어</h2></div>
+        ${wordGrid(basicWords.places)}
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">발음 규칙 5가지</h2></div>
+        ${pronRules.map(r => `<div class="rule-item"><div class="rule-title">${r[0]}</div><div class="rule-body">${r[1]}</div></div>`).join("")}
+      </div>`;
+  }
+
+  // --- 문법 11과 ---
+  const grammarLessons = [
+    { tag: "1과 です · ます", role: "정중한 기본 문장", desc: "명사 뒤에 です를 붙이면 '~입니다', 동사는 ます형으로 끝내면 정중한 문장이 돼요. 여행 회화는 이 두 가지로 거의 다 통해요.", ex: [
+      ["私(わたし)は 韓国人(かんこくじん)です。", "와타시와 칸코쿠진데스.", "저는 한국인입니다."],
+      ["毎日(まいにち) 日本語(にほんご)を 勉強(べんきょう)します。", "마이니치 니혼고오 벤쿄오시마스.", "매일 일본어를 공부합니다."],
+      ["これは 私(わたし)の 鞄(かばん)です。", "코레와 와타시노 카반데스.", "이것은 제 가방입니다."]
+    ]},
+    { tag: "2과 は · が", role: "주제와 주어", desc: "は는 '말하자면 ~은' 하고 주제를 꺼낼 때, が는 누가·무엇이 그런지 새로 알려줄 때 써요. 의문사 주어에는 が를 붙여요.", ex: [
+      ["私(わたし)は 学生(がくせい)です。", "와타시와 가쿠세이데스.", "저는 학생입니다."],
+      ["雨(あめ)が 降(ふ)っています。", "아메가 훗테 이마스.", "비가 내리고 있어요."],
+      ["誰(だれ)が 来(き)ましたか？", "다레가 키마시타카?", "누가 왔어요?"]
+    ]},
+    { tag: "3과 を · に · へ · で", role: "목적어·방향·장소", desc: "を는 동작의 대상, に는 도착점과 시간, へ는 방향, で는 동작이 일어나는 장소와 수단을 나타내요.", ex: [
+      ["水(みず)を 飲(の)みます。", "미즈오 노미마스.", "물을 마십니다."],
+      ["七時(しちじ)に 起(お)きます。", "시치지니 오키마스.", "7시에 일어납니다."],
+      ["電車(でんしゃ)で 駅(えき)へ 行(い)きます。", "덴샤데 에키에 이키마스.", "전철로 역에 갑니다."]
+    ]},
+    { tag: "4과 의문문 か", role: "문장 끝 か로 질문하기", desc: "문장 끝에 か를 붙이면 질문이 돼요. 何(무엇)·どこ(어디)·いつ(언제) 같은 의문사와 함께 쓰면 여행 질문이 완성돼요.", ex: [
+      ["これは 何(なん)ですか？", "코레와 난데스카?", "이것은 무엇입니까?"],
+      ["駅(えき)は どこですか？", "에키와 도코데스카?", "역은 어디입니까?"],
+      ["何時(なんじ)に 開(あ)きますか？", "난지니 아키마스카?", "몇 시에 열어요?"]
+    ]},
+    { tag: "5과 い · な 형용사", role: "형용사 두 종류", desc: "い형용사는 그대로 명사를 꾸미고, な형용사는 な를 붙여요. 부정은 い형용사 い를 くない로 바꿔요.", ex: [
+      ["この 店(みせ)は 安(やす)いです。", "코노 미세와 야스이데스.", "이 가게는 싸요."],
+      ["有名(ゆうめい)な 店(みせ)です。", "유우메이나 미세데스.", "유명한 가게예요."],
+      ["今日(きょう)は 暑(あつ)くないです。", "쿄오와 아츠쿠나이데스.", "오늘은 덥지 않아요."]
+    ]},
+    { tag: "6과 동사 그룹 · ます형", role: "동사를 정중하게", desc: "1그룹은 어미를 い단으로 바꿔 ます, 2그룹은 る를 떼고 ます, 3그룹 する→します, 来る→来ます로 외워요.", ex: [
+      ["毎日(まいにち) 走(はし)ります。", "마이니치 하시리마스.", "매일 달립니다."],
+      ["寿司(すし)を 食(た)べます。", "스시오 타베마스.", "초밥을 먹습니다."],
+      ["明日(あした) また 来(き)ます。", "아시타 마타 키마스.", "내일 또 옵니다."]
+    ]},
+    { tag: "7과 て형 + ください", role: "~해 주세요 부탁", desc: "동사 て형에 ください를 붙이면 '~해 주세요' 부탁이 돼요. 여행에서 가장 많이 쓰는 패턴 중 하나예요.", ex: [
+      ["ちょっと 待(ま)ってください。", "춋토 맛테 쿠다사이.", "잠깐 기다려 주세요."],
+      ["ここに 名前(なまえ)を 書(か)いてください。", "코코니 나마에오 카이테 쿠다사이.", "여기에 이름을 써 주세요."],
+      ["ゆっくり 話(はな)してください。", "윳쿠리 하나시테 쿠다사이.", "천천히 말해 주세요."]
+    ]},
+    { tag: "8과 たい · ほしい", role: "하고 싶다 · 갖고 싶다", desc: "동사 ます형에 たい를 붙이면 '~하고 싶다', 명사에 がほしい를 붙이면 '~을 갖고 싶다'가 돼요.", ex: [
+      ["日本(にほん)へ 行(い)きたいです。", "니혼에 이키타이데스.", "일본에 가고 싶어요."],
+      ["水(みず)が ほしいです。", "미즈가 호시이데스.", "물이 갖고 싶어요."],
+      ["ラーメンが 食(た)べたいです。", "라아멘가 타베타이데스.", "라멘이 먹고 싶어요."]
+    ]},
+    { tag: "9과 てもいいですか · ないでください", role: "허가 묻기 · 하지 말아 주세요", desc: "て형+もいいですか는 '~해도 될까요?' 허가를 묻고, ない형+でください는 '~하지 말아 주세요'예요.", ex: [
+      ["写真(しゃしん)を 撮(と)ってもいいですか？", "샤신오 톳테모 이이데스카?", "사진 찍어도 될까요?"],
+      ["ここに 座(すわ)ってもいいですか？", "코코니 스왓테모 이이데스카?", "여기 앉아도 될까요?"],
+      ["心配(しんぱい)しないでください。", "신파이 시나이데 쿠다사이.", "걱정하지 말아 주세요."]
+    ]},
+    { tag: "10과 과거형", role: "~였습니다 · ~했습니다", desc: "です→でした, ます→ました, い형용사는 い를 かった로 바꿔 과거를 만들어요. 여행 후기 말할 때 필수예요.", ex: [
+      ["昨日(きのう)は 休(やす)みでした。", "키노오와 야스미데시타.", "어제는 휴일이었습니다."],
+      ["映画(えいが)を 見(み)ました。", "에이가오 미마시타.", "영화를 봤습니다."],
+      ["料理(りょうり)は おいしかったです。", "료오리와 오이시캇타데스.", "요리는 맛있었습니다."]
+    ]},
+    { tag: "11과 비교 より · 一番", role: "~보다 · 가장", desc: "AはBより〜는 'A는 B보다 ~하다', 一番은 '가장'이에요. 둘 중 고를 때는 どちら가 편해요.", ex: [
+      ["電車(でんしゃ)は バスより 速(はや)いです。", "덴샤와 바스요리 하야이데스.", "전철은 버스보다 빠릅니다."],
+      ["これが 一番(いちばん) 安(やす)いです。", "코레가 이치반 야스이데스.", "이것이 가장 쌉니다."],
+      ["どちらが 好(す)きですか？", "도치라가 스키데스카?", "어느 쪽을 좋아하세요?"]
+    ]}
+  ];
+
+  function renderGrammar() {
+    const box = document.getElementById("grammar-list");
+    box.innerHTML = "";
+    grammarLessons.forEach((g, idx) => {
+      const item = document.createElement("div");
+      item.className = "acc-item grammar-item" + (idx === 0 ? " open" : "");
+      item.innerHTML = `
+        <button class="acc-head">
+          <div class="acc-left">
+            <span class="acc-tag">${g.tag}</span>
+            <span class="acc-role">${g.role}</span>
+          </div>
+          <span style="color:var(--ink-muted);">▾</span>
+        </button>
+        <div class="acc-body">
+          <p class="grammar-desc">${g.desc}</p>
+          <div class="ex-list">
+            ${g.ex.map(e => `
+              <div class="ex-row">
+                <div class="ex-main">
+                  <div class="ex-jp">${e[0]}</div>
+                  <div class="ex-read">${e[1]}</div>
+                  <div class="ex-ko">${e[2]}</div>
+                </div>
+                <button class="speak-btn" type="button" aria-label="예문 발음 듣기">🔊</button>
+              </div>`).join("")}
+          </div>
+        </div>`;
+      item.querySelector(".acc-head").onclick = () => item.classList.toggle("open");
+      item.querySelectorAll(".ex-row").forEach((row, i) => {
+        row.querySelector(".speak-btn").onclick = () => speakJa(g.ex[i][0]);
+      });
+      box.appendChild(item);
+    });
+  }
+
+  // --- 사케 ---
+  const sakeReading = [
+    ["日本酒(にほんしゅ)は 米(こめ)と 水(みず)から 造(つく)られます。", "니혼슈와 코메토 미즈카라 츠쿠라레마스.", "사케는 쌀과 물로 만들어집니다."],
+    ["純米酒(じゅんまいしゅ)は 米(こめ)の 旨味(うまみ)が しっかりしています。", "쥰마이슈와 코메노 우마미가 싯카리 시테 이마스.", "준마이슈는 쌀의 감칠맛이 진합니다."],
+    ["吟醸酒(ぎんじょうしゅ)は 香(かお)りが 華(はな)やかです。", "긴죠오슈와 카오리가 하나야카데스.", "긴조슈는 향이 화사합니다."],
+    ["冷酒(れいしゅ)は 冷(つめ)たくして 飲(の)む お酒(さけ)です。", "레이슈와 츠메타쿠 시테 노무 오사케데스.", "레이슈는 차갑게 해서 마시는 술입니다."],
+    ["熱燗(あつかん)は 温(あたた)めて 飲(の)みます。", "아츠칸와 아타타메테 노미마스.", "아츠칸은 데워서 마십니다."],
+    ["辛口(からくち)は すっきりして、甘口(あまくち)は まろやかです。", "카라쿠치와 슷키리 시테, 아마쿠치와 마로야카데스.", "드라이한 술은 깔끔하고, 달콤한 술은 부드럽습니다."]
+  ];
+  const sakeTypes = [
+    ["純米(じゅんまい)", "쥰마이", "쌀·물·누룩만으로 빚은 술. 쌀 감칠맛이 진해요"],
+    ["本醸造(ほんじょうぞう)", "혼죠오조오", "양조알코올을 소량 더해 깔끔하고 가벼워요"],
+    ["吟醸(ぎんじょう)", "긴죠오", "쌀을 많이 깎아 저온 발효. 화사한 향이 특징"],
+    ["大吟醸(だいぎんじょう)", "다이긴죠오", "더 많이 깎은 쌀로 빚어 섬세하고 고급스러워요"],
+    ["生酒(なまざけ)", "나마자케", "가열 살균을 하지 않아 신선하고 생생해요"],
+    ["にごり酒(にごりざけ)", "니고리자케", "뽀얗게 탁한 술. 달콤하고 진한 맛"]
+  ];
+  const sakeTastes = [
+    ["甘口(あまくち)", "아마쿠치", "달콤한 맛"], ["辛口(からくち)", "카라쿠치", "드라이한 맛"],
+    ["すっきり", "슷키리", "깔끔함"], ["まろやか", "마로야카", "부드러움"],
+    ["濃醇(のうじゅん)", "노오쥰", "진하고 풍부함"], ["淡麗(たんれい)", "탄레이", "가볍고 맑음"],
+    ["香(かお)り高(たか)い", "카오리타카이", "향이 높음"], ["フルーティー", "후루우티이", "과일 향"],
+    ["酸味(さんみ)", "산미", "산미"], ["旨味(うまみ)", "우마미", "감칠맛"],
+    ["苦味(にがみ)", "니가미", "쓴맛"], ["後味(あとあじ)", "아토아지", "뒷맛"]
+  ];
+  const sakeTemps = [
+    ["冷酒(れいしゅ)", "레이슈", "차갑게 (약 5~10℃)"],
+    ["常温(じょうおん)", "죠오온", "실온 그대로"],
+    ["ぬる燗(ぬるかん)", "누루칸", "미지근하게 (약 40℃)"],
+    ["熱燗(あつかん)", "아츠칸", "뜨겁게 (약 50℃)"]
+  ];
+
+  function renderSake() {
+    document.getElementById("sake-content").innerHTML = `
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">일본어 읽기 6줄</h2></div>
+        <p class="study-note" style="margin-top:0;">먼저 일본어로 읽어 보고, 번역 버튼으로 뜻을 확인해 보세요.</p>
+        <div id="sake-reading"></div>
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">사케 종류 6종</h2></div>
+        ${wordGrid(sakeTypes)}
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">맛 용어 12개</h2></div>
+        ${wordGrid(sakeTastes)}
+      </div>
+      <div class="study-card">
+        <div class="sec-head"><h2 class="sec-title">온도 표현 4개</h2></div>
+        ${wordGrid(sakeTemps)}
+        <p class="study-note">주문할 때는 冷酒で(레이슈데, 차갑게) / 熱燗で(아츠칸데, 뜨겁게)처럼 で를 붙이면 돼요.</p>
+      </div>`;
+    const box = document.getElementById("sake-reading");
+    sakeReading.forEach(line => {
+      const div = document.createElement("div");
+      div.className = "sake-line";
+      div.innerHTML = `
+        <div class="sake-line-top">
+          <div class="sake-jp">${line[0]}</div>
+          <button class="speak-btn" type="button" aria-label="읽기 발음 듣기">🔊</button>
+          <button class="ko-toggle-btn" type="button">번역</button>
+        </div>
+        <div class="sake-read">${line[1]}</div>
+        <div class="sake-ko">${line[2]}</div>`;
+      div.querySelector(".speak-btn").onclick = () => speakJa(line[0]);
+      div.querySelector(".ko-toggle-btn").onclick = () => div.classList.toggle("show-ko");
+      box.appendChild(div);
+    });
+  }
 
   document.querySelectorAll(".plaque-btn").forEach(btn => {
     btn.onclick = () => {
@@ -2111,6 +2571,9 @@ html, body {
   renderBuilder();
   renderConnectors();
   renderDeck();
+  renderBasics();
+  renderGrammar();
+  renderSake();
   renderQuiz();
   renderWebtoon();
   renderVideos();
