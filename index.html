@@ -1361,8 +1361,9 @@ html,body{background:linear-gradient(180deg,#DCEBF5 0%,#E9F1F7 320px,#F2F7FB 100
 .verb-table td.vt-ko{color:#5F7488;}
 .verb-table .vt-group{display:inline-block;background:#EAF2F8;color:#24507E;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:800;}
 .conj-word{font-weight:800;color:#B23A20;}
-.vid-playlist-ctrl { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:4px 0 8px; }
+.vid-playlist-ctrl { grid-column:1/-1; display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:4px 0 8px; }
     .vid-playlist-status { font-size:13px; font-weight:700; }
+    .wt-ep-btn.vid-audio-btn { grid-column:1/-1; align-items:flex-start; text-align:left; padding:10px 16px; }
   </style>
 </head>
 <body>
@@ -2457,11 +2458,11 @@ html,body{background:linear-gradient(180deg,#DCEBF5 0%,#E9F1F7 320px,#F2F7FB 100
   function updateVideoChrome() {
     const ep = videoEpisodes[vidIdx];
     const row = document.getElementById("vid-ep-row");
-    Array.from(row.querySelectorAll("button")).forEach((btn) => {
+    Array.from(row.querySelectorAll("button[data-idx]")).forEach((btn) => {
       const i = Number(btn.dataset.idx);
       const item = videoEpisodes[i];
       const done = localStorage.getItem("video_watched_" + item.id) === "1";
-      btn.className = "wt-ep-btn" + (i === vidIdx ? " active" : "");
+      btn.className = "wt-ep-btn" + (item.group === "audio" ? " vid-audio-btn" : "") + (i === vidIdx ? " active" : "");
       btn.innerHTML = (done ? "✓ " : "") + item.tab + "<small>" + item.sub + "</small>";
     });
     const wBtn = document.getElementById("vid-watch-btn");
