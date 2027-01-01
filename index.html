@@ -696,6 +696,7 @@ html, body {
 }
 
 /* 4컷 웹툰 탭 */
+.vid-group-label{grid-column:1/-1;font-weight:800;font-size:.92rem;color:#1D3550;margin:6px 0 0;}
 .wt-ep-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2138,6 +2139,66 @@ html,body{background:linear-gradient(180deg,#DCEBF5 0%,#E9F1F7 320px,#F2F7FB 100
 
   const videoEpisodes = [
     {
+      id: "grammar-ep01",
+      group: "grammar",
+      tab: "문법 EP.01 · 〜ています",
+      sub: "진행과 상태 · 30초",
+      title: "문법 EP.01: 〜ています — 진행과 상태",
+      desc: "지금 하고 있는 동작과 상태를 말하는 표현 · 예문을 누르면 그 구간부터 바로 재생",
+      video: "./videos/grammar-ep01.mp4.b64",
+      lines: [
+        { t: 1, end: 7, role: "staff", who: "선생님", jp: "〜ています", ko: "오늘의 문법은 〜ています예요.", pron: "테이마스" },
+        { t: 7, end: 15, role: "staff", who: "선생님", jp: "ご飯(はん)を食(た)べています。", ko: "밥을 먹고 있어요. (지금 하는 동작)", pron: "고항오 타베테이마스" },
+        { t: 15, end: 23, role: "staff", who: "선생님", jp: "結婚(けっこん)しています。", ko: "결혼한 상태예요. (상태)", pron: "켓콘시테이마스" },
+        { t: 23, end: 30, role: "staff", who: "선생님", jp: "〜ています", ko: "동작인지 상태인지는 동사를 보면 알 수 있어요.", pron: "테이마스" },
+      ],
+    },
+    {
+      id: "grammar-ep02",
+      group: "grammar",
+      tab: "문법 EP.02 · 과거형",
+      sub: "〜ました・〜た · 30초",
+      title: "문법 EP.02: 과거형 〜ました・〜た",
+      desc: "정중한 과거형과 편한 과거형 구분 · 예문을 누르면 그 구간부터 바로 재생",
+      video: "./videos/grammar-ep02.mp4.b64",
+      lines: [
+        { t: 1, end: 7, role: "staff", who: "선생님", jp: "〜ました・〜た", ko: "오늘은 과거형이에요. 정중하게 말할 땐 〜ました를 써요.", pron: "마시타 · 타" },
+        { t: 7, end: 15, role: "staff", who: "선생님", jp: "昨日(きのう)、映画(えいが)を見(み)ました。", ko: "어제 영화를 봤어요.", pron: "키노-, 에이가오 미마시타" },
+        { t: 15, end: 23, role: "staff", who: "선생님", jp: "もう食(た)べた。", ko: "벌써 먹었어. (친구끼리 짧게 〜た)", pron: "모- 타베타" },
+        { t: 23, end: 30, role: "staff", who: "선생님", jp: "〜ました・〜た", ko: "ました는 정중하게, た는 편하게. 상대에 따라 골라 쓰세요.", pron: "마시타 · 타" },
+      ],
+    },
+    {
+      id: "grammar-ep03",
+      group: "grammar",
+      tab: "문법 EP.03 · 가능형",
+      sub: "〜ことができます · 30초",
+      title: "문법 EP.03: 가능형 〜ことができます・〜られます",
+      desc: "할 수 있다는 표현과 짧은 가능형 · 예문을 누르면 그 구간부터 바로 재생",
+      video: "./videos/grammar-ep03.mp4.b64",
+      lines: [
+        { t: 1, end: 7, role: "staff", who: "선생님", jp: "〜ことができます", ko: "오늘은 가능형, 할 수 있다는 표현이에요.", pron: "코토가 데키마스" },
+        { t: 7, end: 15, role: "staff", who: "선생님", jp: "日本語(にほんご)を話(はな)すことができます。", ko: "일본어를 말할 수 있어요.", pron: "니혼고오 하나스 코토가 데키마스" },
+        { t: 15, end: 23, role: "staff", who: "선생님", jp: "日本語(にほんご)が話(はな)せます。", ko: "일본어를 말할 수 있어요. (짧은 가능형)", pron: "니혼고가 하나세마스" },
+        { t: 23, end: 30, role: "staff", who: "선생님", jp: "〜ことができます", ko: "회화에선 짧은 가능형을 더 자주 써요.", pron: "코토가 데키마스" },
+      ],
+    },
+    {
+      id: "grammar-ep04",
+      group: "grammar",
+      tab: "문법 EP.04 · 〜たら",
+      sub: "조건 표현 · 30초",
+      title: "문법 EP.04: 조건 〜たら",
+      desc: "〜하면이라는 뜻, 가정과 순서 모두 · 예문을 누르면 그 구간부터 바로 재생",
+      video: "./videos/grammar-ep04.mp4.b64",
+      lines: [
+        { t: 1, end: 7, role: "staff", who: "선생님", jp: "〜たら", ko: "오늘은 조건 표현 〜たら예요. 〜하면이라는 뜻이에요.", pron: "타라" },
+        { t: 7, end: 15, role: "staff", who: "선생님", jp: "雨(あめ)が降(ふ)ったら、家(いえ)にいます。", ko: "비가 오면 집에 있을게요.", pron: "아메가 훗타라, 이에니 이마스" },
+        { t: 15, end: 23, role: "staff", who: "선생님", jp: "駅(えき)に着(つ)いたら、電話(でんわ)して。", ko: "역에 도착하면 전화해.", pron: "에키니 츠이타라, 뎅와시테" },
+        { t: 23, end: 30, role: "staff", who: "선생님", jp: "〜たら", ko: "가정도, 순서도 〜たら 하나로 말할 수 있어요.", pron: "타라" },
+      ],
+    },
+    {
       id: "ep4",
       tab: "EP.04 · 공연 티켓 예매",
       sub: "공연장 창구 · 35초",
@@ -2216,7 +2277,8 @@ html,body{background:linear-gradient(180deg,#DCEBF5 0%,#E9F1F7 320px,#F2F7FB 100
   function updateVideoChrome() {
     const ep = videoEpisodes[vidIdx];
     const row = document.getElementById("vid-ep-row");
-    Array.from(row.children).forEach((btn, i) => {
+    Array.from(row.querySelectorAll("button")).forEach((btn) => {
+      const i = Number(btn.dataset.idx);
       const item = videoEpisodes[i];
       const done = localStorage.getItem("video_watched_" + item.id) === "1";
       btn.className = "wt-ep-btn" + (i === vidIdx ? " active" : "");
@@ -2233,8 +2295,18 @@ html,body{background:linear-gradient(180deg,#DCEBF5 0%,#E9F1F7 320px,#F2F7FB 100
 
     const row = document.getElementById("vid-ep-row");
     row.innerHTML = "";
+    let lastGroup = "";
     videoEpisodes.forEach((item, i) => {
+      const g = item.group || "talk";
+      if (g !== lastGroup) {
+        lastGroup = g;
+        const label = document.createElement("div");
+        label.className = "vid-group-label";
+        label.textContent = g === "grammar" ? "📘 문법 영상" : "💬 회화 영상";
+        row.appendChild(label);
+      }
       const btn = document.createElement("button");
+      btn.dataset.idx = i;
       btn.type = "button";
       btn.onclick = () => {
         if (i === vidIdx) return;
@@ -2268,8 +2340,19 @@ html,body{background:linear-gradient(180deg,#DCEBF5 0%,#E9F1F7 320px,#F2F7FB 100
     vid.setAttribute("playsinline", "");
     vid.setAttribute("webkit-playsinline", "");
     vid.preload = "metadata";
-    vid.poster = ep.poster;
-    vid.src = ep.video;
+    if (ep.poster) vid.poster = ep.poster;
+    if (ep.video.endsWith(".b64")) {
+      // 문법 영상은 커넥터가 바이너리를 못 올려 base64 텍스트로 저장됨 — 받아서 재생 가능한 파일로 복원
+      fetch(ep.video).then(r => r.text()).then(b64 => {
+        const bin = atob(b64.replace(/\s/g, ""));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        vid.src = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+        vid.load();
+      }).catch(() => { vid.dispatchEvent(new Event("error")); });
+    } else {
+      vid.src = ep.video;
+    }
     vid.setAttribute("aria-label", ep.title + " 회화 영상");
     wrap.appendChild(vid);
     vid.load();
